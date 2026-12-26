@@ -14,7 +14,7 @@ This is a map of my lab as it runs today, not a tutorial. I wrote it because I k
 
 Everything at home runs on a single hypervisor. On it live three kinds of guests, and each has one job.
 
-<img src="/static/images/diagrams/homelab-layout.svg" alt="Diagram of the lab layout: the internet feeds the home router, which runs AdGuard Home DNS; the router connects to a LAN switch; the switch connects to the Proxmox node, which holds a Docker VM, an agents container and a Samba share container; a separate media host running Jellyfin mounts the Samba share; NetBird is the dashed remote path in from outside." style="width:100%;height:auto;" />
+![Diagram of the lab layout: the internet feeds the home router, which runs AdGuard Home DNS; the router connects to a LAN switch; the switch connects to the Proxmox node, which holds a Docker VM, an agents container and a Samba share container; a separate media host running Jellyfin mounts the Samba share; NetBird is the dashed remote path in from outside.](/static/images/diagrams/homelab-layout.svg)
 
 *The whole lab on one sheet: the router, the hypervisor and its guests, the media host, and the NetBird path in from outside.*
 
@@ -38,7 +38,7 @@ Two routing paths matter. For apps on the Docker VM, Traefik reads Docker throug
 
 In front of most apps sits Authelia as a forward-auth login gate. A couple of apps deliberately skip it, because their phone or e-reader clients cannot do a browser login, and those rely on their own accounts instead. I would rather have two honest exceptions than a gate that silently breaks half my clients.
 
-<img src="/static/images/diagrams/request-path.svg" alt="Diagram of the request path: a phone or laptop, through NetBird when away from home, to the AdGuard Home DNS rewrite, then Traefik with its wildcard certificate, then the Authelia login gate, then an app; a dashed line labelled own login shows the couple of apps that skip the gate." style="width:100%;height:auto;" />
+![Diagram of the request path: a phone or laptop, through NetBird when away from home, to the AdGuard Home DNS rewrite, then Traefik with its wildcard certificate, then the Authelia login gate, then an app; a dashed line labelled own login shows the couple of apps that skip the gate.](/static/images/diagrams/request-path.svg)
 
 *The path a request takes from my phone or laptop to an app, including the couple of apps that skip the login gate.*
 
@@ -77,6 +77,6 @@ A few things I wish I had known earlier, all learned the slow way:
 
 If you are wondering how the AI agents fit into all of this, I write about them in [the Hermes series](/blog/self-hosted-ai-agent-team-with-hermes/): how they are set up, what they are allowed to do, and the guardrails around them. They drafted parts of this post from my notes, and I checked every line against the lab before it went out.
 
-<img src="/static/images/diagrams/inside-docker-vm.svg" alt="Diagram of the inside of the Docker VM, with boxes for Traefik, the socket proxy, Authelia, Homepage, Uptime Kuma, Dozzle and one generic everyday apps box, next to the agents container, which holds an orchestrator, four specialists named homelab, blog, study and librarian, and the shared wiki." style="width:100%;height:auto;" />
+![Diagram of the inside of the Docker VM, with boxes for Traefik, the socket proxy, Authelia, Homepage, Uptime Kuma, Dozzle and one generic everyday apps box, next to the agents container, which holds an orchestrator, four specialists named homelab, blog, study and librarian, and the shared wiki.](/static/images/diagrams/inside-docker-vm.svg)
 
 *Inside the Docker VM and the agents container. Boxes only, no arrows: who may talk to what is a story for another post.*
