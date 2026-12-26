@@ -1,20 +1,19 @@
 ---
-title: "Homelab Blueprint — A Roadmap for Building Your Lab"
+title: "Homelab Blueprint: A Roadmap for Building Your Lab (adapted)"
 date: 2025-02-17
-summary: "A high-level roadmap and detailed outline to help fellow enthusiasts dive into the world of homelabs while incorporating enterprise best practices."
+updated: 2026-12-26
+summary: "An adapted copy of VeteranBV's Homelab Blueprint roadmap, shared with credit under CC BY 4.0, plus notes on how my own lab maps to it."
 tags: [networking, homelab, proxmox, self-hosted]
 image: /static/images/thumbnails/homelab-blueprint.svg
 hero_alt: "Line drawing of a blueprint sheet showing a small network plan, a dimension line and a pencil lying across the corner."
 draft: false
 ---
 
-Here's a high-level roadmap and a more detailed outline to help fellow enthusiasts dive into the world of homelabs while incorporating enterprise best practices in a relatable and enjoyable manner. As someone who's been in tech for quite some time, many of the concepts were familiar, but I had never been responsible for the entire ecosystem. I've spent the last six months actively building my homelab, learning from this fantastic community, amazing YouTubers, and engaging in various homelab Discord servers. One challenge I faced was understanding the bigger picture and knowing where to start. For me, having a solid outline and plan was a game-changer. So, here's my current plan, which I'm considering expanding into a full-fledged guide. I hope this helps others kickstart their homelab journey more efficiently.
+This post is an adapted copy of [Homelab Blueprint](https://github.com/veteranbv/Homelab-Blueprint) by VeteranBV, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). It reproduces the roadmap and outline from an earlier version of that document, with these changes: the images and diagrams are removed, the upstream introduction section of the detailed outline is omitted, a few list items in "Learn and Experiment" are trimmed, the upstream contact line is removed from the conclusion, the upstream "Tools Used" section is omitted, and the opening and closing text is rewritten for this site.
 
-Also, I received some great feedback on this guide. First and foremost, it's your journey, so pay special attention to your goals and desires with your homelab. Have fun, and make it yours. It doesn't have to be perfect or enterprise class. The below is less a prescriptive guide on what you must do and more of a choose-your-own-adventure guide.
+The original author, VeteranBV, built this outline after roughly six months of building their own lab and shared it for feedback from the homelab community. It is meant as a choose-your-own-adventure guide, with your own goals first, rather than a prescriptive checklist.
 
-I'm open to any feedback or suggestions you might have.
-
-Happy homelabbing, folks!
+I keep a copy of this in my own notes, and I publish it here with credit because it is a useful map of the territory. Near the end you will find my own notes on how my lab lines up with it.
 
 ---
 
@@ -339,11 +338,27 @@ Happy homelabbing, folks!
 
 ## Conclusion
 
-I will continue to update this document as I learn more and as the homelab ecosystem evolves. I hope you found it useful and that it helps you on your homelab journey.
+Everything from the High-Level Roadmap down to here is VeteranBV's outline, kept as it appeared in the version of the document this post copies, apart from the changes listed at the top. The upstream project has kept working on the document since then, and the current version of the guide lives in the [repository](https://github.com/veteranbv/Homelab-Blueprint). The roadmap itself is a skeleton: what a lab becomes depends on the goals you set for it, which is where my own notes below start.
+
+---
+
+## How this maps to my lab
+
+- I run one Proxmox hypervisor node.
+- Most of my self-hosted apps live on a Docker VM running Compose stacks.
+- Jellyfin runs on a separate physical media host.
+- DNS filtering and local names handle lookups across my network.
+- NetBird covers remote access, with split DNS so internal names resolve away from home.
+- Web apps sit behind a reverse proxy with a login gate (Authelia).
+- A Homepage dashboard plus Uptime Kuma and Dozzle cover status and logs.
+- Backups are taken before upgrades, and hypervisor snapshots and restores are manual.
+- The blog's [Lab overview page](/docs/lab-overview/) has the longer map.
 
 ---
 
 ## Special Thanks
+
+Special thanks, from the original author:
 
 - [Homelab Reddit Community](https://www.reddit.com/r/homelab/wiki/index)
 - [TechnoTim YouTube](https://www.youtube.com/@TechnoTim) / [TechnoTim GitHub](https://github.com/techno-tim)
