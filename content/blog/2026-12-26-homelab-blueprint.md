@@ -18,9 +18,9 @@ Everything at home runs on a single hypervisor. On it live three kinds of guests
 
 *The whole lab on one sheet: the router, the hypervisor and its guests, the media host, and the NetBird path in from outside.*
 
-The Docker VM carries most of the weight. Its apps run as Docker Compose stacks, one stack per app, which makes moving or rebuilding a single service bearable. The agent box is a container rather than a VM, and it is where the AI agents I write about elsewhere live. The file share container does exactly what its name says: it serves a Samba share that everything else treats as bulk storage.
+The Docker VM carries most of the weight. Its apps run as Docker Compose stacks, which makes moving or rebuilding a single service bearable. The agent box is a container rather than a VM, and it is where the AI agents I write about elsewhere live. The file share container does exactly what its name says: it serves a Samba share that everything else treats as bulk storage.
 
-The media host is the only important thing that is not on the hypervisor. It is a plain physical machine that runs Jellyfin and mounts the Samba share over the network, so the media library never competes with the VMs for the hypervisor's attention.
+The media host is the only important thing that is not on the hypervisor. It is a plain physical machine that runs Jellyfin and mounts the Samba share over the network, so the media library has a machine of its own.
 
 ## Names and DNS
 
@@ -46,7 +46,7 @@ In front of most apps sits Authelia as a forward-auth login gate. A couple of ap
 
 Beyond the plumbing, the Docker VM runs a few everyday apps: Mealie for recipes, Stirling PDF for document work, and a few more that earn their keep weekly. On the media host, Jellyfin serves the video and music library from that same Samba share.
 
-For keeping an eye on it all: a Homepage start page as the browser's first tab, Uptime Kuma for status, and Dozzle for poking at container logs without typing a log command for the fifth time in an hour.
+For keeping an eye on it all: a Homepage start page as the browser's first tab, Uptime Kuma for status, and Dozzle for poking at container logs without reaching for the command line every time.
 
 ## How I change things
 
@@ -60,7 +60,7 @@ New stacks use pinned image versions, and the automatic updater is switched off.
 
 The lab moved house. Every address changed, which forced a rebuild of the plan around a new network range. Annoying at the time, useful afterwards: it was the cleanest possible excuse to re-do the naming and the addressing properly instead of patching the old layout again.
 
-The migration plan earned its keep twice. First, the old reverse proxy's list of hosts turned out to point mostly at addresses that no longer existed. The plan found that before anything was switched, which meant I replaced a proxy and threw away a pile of cruft in the same sitting. Second, an SSH key that was restricted to the old control host's address locked my automation out after the move, and it stayed locked out until I fixed the restriction. Lesson written down, key updated, automation talking again.
+The migration plan earned its keep twice. First, the old reverse proxy's list of hosts turned out to point mostly at addresses that no longer existed. The plan found that before anything was switched, which meant I replaced a proxy and threw away a pile of cruft at the same time. Second, an SSH key that was restricted to the old control host's address locked my automation out after the move, and it stayed locked out until I fixed the restriction. Lesson written down, key updated, automation talking again.
 
 Pi-hole is retired; AdGuard Home does the DNS now. Nginx Proxy Manager is gone; Traefik does the front door now. And a note for regular readers: some of my earlier posts and the docs pages on this site still describe the old setup, and they are being brought up to date separately.
 
@@ -68,7 +68,7 @@ Pi-hole is retired; AdGuard Home does the DNS now. Nginx Proxy Manager is gone; 
 
 A few things I wish I had known earlier, all learned the slow way:
 
-- Reserve a fixed address for every server from day one. It costs two minutes per host and saves an afternoon of mystery later.
+- Reserve a fixed address for every server from day one. It costs almost nothing and saves real aggravation later.
 - Write the plan before the change, even the changes that feel too small to need one. The plan is where you notice that half your hosts no longer exist.
 - Keep notes that match the lab. If the notes drift, every future change starts from a lie, and you will trust the wrong diagram at the worst moment.
 - Pin your versions and update on purpose. Sleep is worth more than an automatic update you did not read.
