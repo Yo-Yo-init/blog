@@ -19,7 +19,7 @@
   <rect x="24" y="106" width="150" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3" stroke-dasharray="7 6"/>
   <text x="99" y="131" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">NetBird</text>
   <text x="99" y="152" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">remote path</text>
-  <line x1="174" y1="134" x2="234" y2="134" stroke="#3B322B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+  <path d="M174 134 H210 V214 H296" fill="none" stroke="#3B322B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
 
   <!-- Router -->
   <rect x="240" y="106" width="240" height="56" rx="10" fill="#DFE6D5" stroke="#6E7F5C" stroke-width="3"/>

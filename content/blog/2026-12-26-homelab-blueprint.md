@@ -26,7 +26,7 @@ The media host is the only important thing that is not on the hypervisor. It is 
 
 The router runs AdGuard Home, and it is the DNS server for the whole LAN. Every local name is an explicit rewrite, one per service name, all pointing at the reverse proxy. Nothing is wildcards-and-hope: if I want a new name to resolve, I add the rewrite by hand.
 
-I also reserve a fixed address for each server in the router now. That sounds like a small thing, and it is, but it removed a whole class of "why can I no longer reach anything" afternoons.
+I also reserve a fixed address for each server in the router now.
 
 The other half of the picture is remote access. I use NetBird, with a subnet route into the LAN and a nameserver entry that sends lookups for my domain to the router's DNS. That is split DNS in one line: away from home, internal names still resolve, and they resolve to the same reverse proxy they resolve to on the couch.
 
@@ -44,7 +44,7 @@ In front of most apps sits Authelia as a forward-auth login gate. A couple of ap
 
 ## Everyday apps and watching them
 
-Beyond the plumbing, the Docker VM runs a few everyday apps: Mealie for recipes, Stirling PDF for document work, and a few more that earn their keep weekly. On the media host, Jellyfin serves the video and music library from that same Samba share.
+Beyond the plumbing, the Docker VM runs a few everyday apps: Mealie for recipes, Stirling PDF for document work, and a few more. On the media host, Jellyfin serves my media library from the Samba share.
 
 For keeping an eye on it all: a Homepage start page as the browser's first tab, Uptime Kuma for status, and Dozzle for poking at container logs without reaching for the command line every time.
 
@@ -58,9 +58,9 @@ New stacks use pinned image versions, and the automatic updater is switched off.
 
 ## What changed this year
 
-The lab moved house. Every address changed, which forced a rebuild of the plan around a new network range. Annoying at the time, useful afterwards: it was the cleanest possible excuse to re-do the naming and the addressing properly instead of patching the old layout again.
+The lab moved house. Every address changed, which forced a rebuild of the plan around a new network range. It was annoying, and it is the reason the plan exists.
 
-The migration plan earned its keep twice. First, the old reverse proxy's list of hosts turned out to point mostly at addresses that no longer existed. The plan found that before anything was switched, which meant I replaced a proxy and threw away a pile of cruft at the same time. Second, an SSH key that was restricted to the old control host's address locked my automation out after the move, and it stayed locked out until I fixed the restriction. Lesson written down, key updated, automation talking again.
+The migration plan earned its keep twice. First, the old reverse proxy's list of hosts turned out to point mostly at addresses that no longer existed. The plan found that before anything was switched. Second, an SSH key that was restricted to the old control host's address locked my automation out after the move, until I fixed the restriction.
 
 Pi-hole is retired; AdGuard Home does the DNS now. Nginx Proxy Manager is gone; Traefik does the front door now. And a note for regular readers: some of my earlier posts and the docs pages on this site still describe the old setup, and they are being brought up to date separately.
 
@@ -75,8 +75,8 @@ A few things I wish I had known earlier, all learned the slow way:
 
 ## The agents behind it
 
-If you are wondering how the AI agents fit into all of this, I write about them in [the Hermes series](/blog/self-hosted-ai-agent-team-with-hermes/): how they are set up, what they are allowed to do, and the guardrails around them. They drafted parts of this post from my notes, and I checked every line against the lab before it went out.
+If you are wondering how the AI agents fit in, I write about them in [the Hermes series](/blog/self-hosted-ai-agent-team-with-hermes/).
 
 ![Diagram of the inside of the Docker VM, with boxes for Traefik, the socket proxy, Authelia, Homepage, Uptime Kuma, Dozzle and one generic everyday apps box, next to the agents container, which holds an orchestrator, four specialists named homelab, blog, study and librarian, and the shared wiki.](/static/images/diagrams/inside-docker-vm.svg)
 
-*Inside the Docker VM and the agents container. Boxes only, no arrows: who may talk to what is a story for another post.*
+*Inside the Docker VM and the agents container.*
