@@ -82,7 +82,7 @@ auxiliary:
 
 ## Six weeks later: what the logs say
 
-I published the estimates above on November 17. Since then my gateway logs have kept a record of what the agents really did, and the numbers look nothing like my assumptions.
+I went back through my gateway logs to see what the agents really did, and the numbers look nothing like my assumptions.
 
 Start with the homelab agent. Between November 9 and December 23 it handled 58 tasks, and those tasks produced 2,286 model calls. Total input came to about 159 million tokens, output to about 1.7 million. The median input per call was 56K to 59K tokens, and 97 to 98% of that input was read from cache. So one task was about 39 calls, not one. At the DeepSeek prices in this post that is under $3 for the whole period.
 
@@ -98,7 +98,7 @@ The lesson I'd pass on: count model calls, not messages, and watch the cache rat
 
 One caveat: my logs may not cover every call, and the dollar figure is my calculation from list prices, not an invoice.
 
-Things have also moved since November. The orchestrator moved to Claude through my subscription ([part 3](/blog/running-hermes-on-a-claude-subscription/)) and now runs Opus 5.6. Homelab, librarian and study moved from the 1017 snapshot to the newer DeepSeek-V4.1-Flash-1214. The blog agent still runs GLM-5.3-Flash, which says something about how hard it is to beat for the money.
+Things have also moved since November. The orchestrator moved to Claude through my subscription ([part 3](/blog/running-hermes-on-a-claude-subscription/)) and now runs Opus 5.6. Homelab, librarian and study moved from the 1017 snapshot to the newer DeepSeek-V4.1-Flash-1214. The blog agent still runs GLM-5.3-Flash.
 
 ## Last thing
 
