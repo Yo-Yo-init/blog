@@ -1,6 +1,7 @@
 ---
 title: "Running a Self-Hosted AI Agent Team for My Homelab with Hermes"
 date: 2026-11-16
+updated: 2026-12-31
 summary: "How I set up an always-on team of AI agents on Proxmox that I talk to from Discord: one plans, one maintains my servers, one drafts blog posts, one coaches me for certs, and one keeps a shared wiki they all read."
 tags: [homelab, proxmox, self-hosted, ai-agents, hermes-agent, obsidian, llm-wiki]
 series: Hermes
@@ -9,6 +10,8 @@ image: /static/images/thumbnails/self-hosted-ai-agent-team-with-hermes.svg
 hero_alt: "Line drawing of a chat bubble feeding a winged orchestrator, which directs five small robot agents sitting on a single server shelf."
 draft: false
 ---
+
+*Updated December 31, 2026: I fixed two bugs in the wiki script below, corrected two claims about the guardrails, and moved the orchestrator to a Claude model ([part 3](/blog/running-hermes-on-a-claude-subscription/) explains how). The specialists still run on open-weight models.*
 
 I wanted AI help with the boring parts of running a homelab: patching servers, writing up what I did, and studying for certifications. I didn't want to babysit a chat window on my desktop to get it. So I built a small team of AI agents that lives in one container on my Proxmox server, runs 24/7, and answers me on Discord from my phone.
 
@@ -41,7 +44,7 @@ A few real examples of messages I send:
 - **GitHub + Cloudflare Workers** for the blog, with a preview build for every draft branch.
 - **Obsidian** to read and approve the shared wiki.
 
-Total model cost for my usage is roughly $14–17 a month (November 2026 prices). The container itself costs nothing extra.
+My model budget when I set this up was $14 to $17 a month (November 2026 prices). [Part 2](/blog/which-llm-for-which-agent-november-2026/) breaks the cost down per agent. The container itself costs nothing extra.
 
 ## How the pieces fit
 
@@ -50,7 +53,7 @@ You (Discord, phone or PC)
         │  chat + approve risky commands
         ▼
 ┌──────────── Always-on Linux container ────────────┐
-│  Orchestrator ──delegates──► Homelab ──SSH──► "ops" user ──Ansible──► servers
+│  Orchestrator ──delegates──► Homelab ──SSH──► separate account ──Ansible──► servers
 │                         ├──► Blog ──git push──► draft branch ──► preview build
 │                         ├──► Study coach
 │                         └──► Librarian ──writes──► shared wiki (others read only)
@@ -62,7 +65,7 @@ You (Discord, phone or PC)
 
 ## Step 1: Give it an always-on home
 
-I use an unprivileged Debian LXC on Proxmox: 2 cores, 4 GB RAM, 32 GB disk, a static IP, and **Start at boot** turned on. The models run at the provider, so the container doesn't need much. A small VM, a Raspberry Pi or an old mini PC would work just as well.
+I use a small unprivileged Debian LXC on Proxmox with a static IP and **Start at boot** turned on. A couple of cores and a few GB of RAM are enough; the models run at the provider. A small VM, a Raspberry Pi or an old mini PC would work just as well.
 
 Two habits before going further:
 
@@ -122,8 +125,8 @@ When an agent wants to run something risky, Discord shows approve/deny buttons. 
 
 This is the agent that can actually break things, so it gets the most guardrails:
 
-1. **A second user account inside the container (I call it `ops`).** Hermes's SSH terminal backend logs into it over localhost. `ops` holds the Ansible key and the infrastructure repo. Hermes's own home folder is `chmod 700`, so the agent's shell can't read the API keys or bot tokens.
-2. **A dedicated `ansible` user on each server,** whose key only works from the container's IP (`from="<container-ip>"` in `authorized_keys`).
+1. **A second user account inside the container.** The homelab agent's shell logs into it over localhost. That account holds the automation key and the infrastructure repo, and it has no access to Hermes's own home folder, so this agent's shell cannot read the API keys or bot tokens.
+2. **A dedicated automation user on each server,** whose key only works from the control host (the `from=` option in `authorized_keys`).
 3. **Rules in its `SOUL.md`:** inspect, plan, show the diff, dry run (`ansible-playbook --check --diff`), apply only after I approve, verify, commit to git. Patch one host at a time. Never reboot or change firewall rules without asking. Read the official docs before changing software.
 4. **It stops and asks me to snapshot a VM before upgrades,** then reminds me to delete the snapshot afterwards. It has no access to Proxmox itself, on purpose.
 
@@ -159,7 +162,7 @@ How mine works:
 - **Three layers.** `raw/` holds sources and is never edited. The wiki pages are written by the librarian. A schema file holds the rules.
 - **My notes stay mine.** A one-way `rsync` copies the folders I choose from my Obsidian vault to the server. Agents read that copy but can never touch my vault.
 - **I approve pages.** Every page has `status: draft` or `status: reviewed`. I clone the wiki with git, open it as a second Obsidian vault, and flip `status` to `reviewed` when a page is right. My push is the only way a page gets approved.
-- **A script guards every commit.** It's plain Python run as a git pre-commit hook, and it blocks broken links, pages without a source, edits to filed sources, likely secrets, and any attempt by the agent to mark its own work as reviewed. If a reviewed page changes, it must drop back to draft.
+- **A script guards every commit.** It's plain Python run as a git pre-commit hook, and by default it blocks broken links, pages without a source, edits to filed sources, likely secrets, and any attempt by the agent to mark its own work as reviewed. If a reviewed page changes, it must drop back to draft.
 
 Here's the script. Drop it in `tools/wiki_check.py` in the wiki repo and add a pre-commit hook that runs `python3 tools/wiki_check.py --staged`:
 
@@ -184,7 +187,7 @@ def split(text):
         return {}, text
     fm = {}
     for line in m.group(1).splitlines():
-        k = re.match(r"([A-Za-z_]+):\s*(.*)", line)
+        k = re.match(r"([A-Za-z0-9_]+):\s*(.*)", line)
         if k:
             fm[k.group(1)] = k.group(2).strip().strip("'\"")
     return fm, m.group(2)
@@ -218,9 +221,9 @@ for p in pages:
         errors.append(f"{rel}: not listed in index.md")
 
 if "--staged" in sys.argv:
-    for line in (git("diff", "--cached", "--name-status") or "").splitlines():
+    for line in (git("diff", "--cached", "--name-status", "--no-renames") or "").splitlines():
         status, path = line.split("\t")[0], line.split("\t")[-1]
-        if path.startswith("raw/") and status[0] in "MDR":
+        if path.startswith("raw/") and status[0] in "MD":
             errors.append(f"{path}: files in raw/ are immutable (add new files, never change old ones)")
         if not path.endswith(".md") or status[0] == "D":
             continue
@@ -231,9 +234,12 @@ if "--staged" in sys.argv:
             errors.append(f"{path}: only a human sets status: reviewed")
         if nf.get("status") == "reviewed" and of.get("status") == "reviewed" and nb != ob:
             errors.append(f"{path}: a reviewed page changed; set status back to draft")
-    for line in (git("diff", "--cached", "-U0") or "").splitlines():
-        if line.startswith("+") and not line.startswith("+++") and SECRET.search(line):
-            errors.append(f"possible secret in staged change: {line[1:60]}...")
+    path = "?"
+    for line in (git("diff", "--cached", "-U0", "--no-renames") or "").splitlines():
+        if line.startswith("+++ b/"):
+            path = line[6:]
+        elif line.startswith("+") and SECRET.search(line):
+            errors.append(f"{path}: possible secret in a staged change (value not shown)")
 
 for e in errors:
     print("FAIL", e)
@@ -241,14 +247,18 @@ print(f"{len(pages)} pages checked, {len(errors)} problem(s)")
 sys.exit(1 if errors else 0)
 ```
 
-Turn the hook on with `git config core.hooksPath .githooks` on the server only. Git doesn't copy that setting when you clone, so the copy on your PC skips the hook. That's what lets you mark pages `reviewed` while the agent can't.
+The first version of this script had two bugs. It printed the line that looked like a secret, so the secret ended up in the terminal output and therefore in the agent's context and logs. And it let a filed source be moved out of `raw/`, because git reports that as a rename. The fixed version prints only the file name and treats a move as a delete plus an add. If you copied the old one, replace it.
+
+Turn the hook on with `git config core.hooksPath .githooks` on the server only. Git doesn't copy that setting when you clone, so the copy on your PC skips the hook.
+
+One honest limit: a local hook is a strong default, not a wall. `git commit --no-verify` skips it, so my agents are told never to use that flag. For a hard stop, run the same script in CI or in a hook on the server that receives the push.
 
 The wiki costs more per question than a plain search, because the agent reads an index and several pages. The payoff is knowledge that builds up instead of being rediscovered. Start with one narrow topic, ingest one source at a time, and read every page it writes until you trust it.
 
 ## Guardrails, all in one place
 
 - Dangerous commands need approval in Discord; scheduled jobs can't run them at all.
-- Each agent's shell runs as an account that can't read API keys or bot tokens.
+- The agent that touches the servers runs under its own account, which cannot read the API keys or bot tokens. The wiki writer works the same way.
 - Only one account can reach the servers, and its key only works from the container.
 - No agent can touch the hypervisor.
 - The blog agent can push drafts but can't publish.
@@ -259,7 +269,7 @@ The wiki costs more per question than a plain search, because the agent reads an
 ## What I'd tell you before you start
 
 - **Start with one agent.** Get the orchestrator answering on Discord first, then add specialists one at a time.
-- **Delegated tasks are slow.** A simple handoff can take 1–3 minutes when the orchestrator thinks hard before and after. That's normal.
+- **Delegated tasks are slow.** A simple handoff can take 1 to 3 minutes when the orchestrator thinks hard before and after. That's normal.
 - **Write the rules down.** Most of the agents' good behaviour comes from a few clear lines in `SOUL.md` and a `BLOG.md`-style file in each repo.
 - **Make the safe path the easy path.** Separate user accounts, branch protection and a pre-commit script are more reliable than asking a model to behave.
 
