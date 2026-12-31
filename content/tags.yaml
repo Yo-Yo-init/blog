@@ -17,6 +17,7 @@
 # build both fail when a post uses a tag that is not listed here.
 
 tags:
+  adguard-home: AdGuard Home
   ai-agents: AI agents
   authelia: Authelia
   claude: Claude
@@ -39,6 +40,7 @@ tags:
   security: Security
   self-hosted: Self-hosted
   storage: Storage
+  traefik: Traefik
   troubleshooting: Troubleshooting
   vpn: VPN
   zfs: ZFS
@@ -64,4 +66,4 @@ categories:
     icon: server
     priority: 2
     desc: DNS, VPNs, reverse proxies, and locking things down
-    tags: [networking, dns, vpn, netbird, pihole, nginx, authelia, security]
+    tags: [networking, dns, vpn, netbird, pihole, nginx, authelia, security, traefik, adguard-home]

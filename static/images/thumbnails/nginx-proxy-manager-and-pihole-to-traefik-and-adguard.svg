@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A stopwatch between an unplugged cable and a plugged-in cable">
+  <defs>
+    <pattern id="dotgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.6" fill="#C9B8A2" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#FAF6EF"/>
+  <rect width="800" height="450" fill="url(#dotgrid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- unplugged cable, left -->
+    <path d="M -10 232 H 50" stroke="#3B322B" stroke-width="10"/>
+    <rect x="50" y="204" width="62" height="56" rx="10" stroke="#3B322B" stroke-width="8" fill="#CDBFAE"/>
+    <path d="M 116 220 H 136 M 116 244 H 136" stroke="#3B322B" stroke-width="7"/>
+    <rect x="174" y="194" width="54" height="76" rx="10" stroke="#3B322B" stroke-width="8" fill="#F3DACB"/>
+    <path d="M 192 220 H 204 M 192 244 H 204" stroke="#3B322B" stroke-width="7"/>
+
+    <!-- stopwatch -->
+    <rect x="386" y="66" width="28" height="38" rx="6" stroke="#3B322B" stroke-width="8" fill="#FAF6EF"/>
+    <rect x="391" y="80" width="18" height="24" rx="5" stroke="#3B322B" stroke-width="7" fill="#FAF6EF" transform="rotate(34 400 232)"/>
+    <circle cx="400" cy="232" r="128" stroke="#3B322B" stroke-width="10" fill="#FAF6EF"/>
+    <path d="M 400 232 L 400 124 A 108 108 0 0 1 443.93 133.34 Z" fill="#B5502E" stroke="none"/>
+    <path d="M 508 232 H 490 M 400 340 V 322 M 292 232 H 310" stroke="#3B322B" stroke-width="7"/>
+    <line x1="400" y1="232" x2="443.93" y2="133.34" stroke="#3B322B" stroke-width="9"/>
+    <circle cx="400" cy="232" r="9" stroke="#3B322B" stroke-width="5" fill="#3B322B"/>
+
+    <!-- plugged-in cable, right -->
+    <path d="M 688 232 H 810" stroke="#6E7F5C" stroke-width="10"/>
+    <rect x="572" y="194" width="54" height="76" rx="10" stroke="#6E7F5C" stroke-width="8" fill="#FAF6EF"/>
+    <rect x="626" y="204" width="62" height="56" rx="10" stroke="#6E7F5C" stroke-width="8" fill="#DFE6D5"/>
+    <path d="M 604 146 L 621 163 L 651 127" stroke="#6E7F5C" stroke-width="10"/>
+  </g>
+</svg>
