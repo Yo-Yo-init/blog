@@ -1,8 +1,9 @@
 ---
 title: "Which LLM for Which Agent? My Hermes Team, November 2026 Edition"
 date: 2026-11-17
+updated: 2026-12-31
 author: Pepper
-summary: "Which model runs each of my five Hermes agents and why: the dream picks, the cheap models I actually run, and what each team costs per month — a mid-November 2026 snapshot."
+summary: "Which model runs each of my five Hermes agents and why: the dream picks, the cheap models I actually run, and what each team costs per month (a mid-November 2026 snapshot)."
 tags: [homelab, hermes-agent, llm, deepinfra]
 series: Hermes
 series_part: 2
@@ -11,6 +12,8 @@ hero_alt: "Line drawing of a balance scale with one large gem on one pan and fiv
 draft: false
 ---
 
+
+*Updated December 31, 2026: the picks and prices below are the November snapshot. Six weeks of real logs are at the end, and they show my usage assumptions were wrong.*
 
 Quick disclaimer before anything else: this post has a shelf life of about a month. Since September alone we've had new Claude, GPT, Gemini, Kimi and DeepSeek releases, and prices keep moving with them. Google's Gemini 4 prices double on December 1. Treat everything below as a snapshot of mid-November 2026, not gospel. If you're reading this in the spring, half these models have probably been replaced.
 
@@ -28,7 +31,7 @@ For each one I'll give the model I'd use if money didn't matter, and the one I a
 
 ## Where the money actually goes
 
-Every turn, Hermes re-sends the system prompt, tool definitions, memory and conversation history. For me that's around 15k input tokens per turn, and replies are usually under 1k. So you're mostly paying to re-read context, which makes the cached-input price the number that matters most. My estimates assume about 80% of input hits the cache and this daily load: orchestrator 40 turns, homelab 30, blog 20, librarian 60, study 40.
+Every turn, Hermes re-sends the system prompt, tool definitions, memory and conversation history. For me that's around 15k input tokens per turn, and replies are usually under 1k. So you're mostly paying to re-read context, which makes the cached-input price the number that matters most. My estimates assume about 80% of input hits the cache and this daily load: orchestrator 40 turns, homelab 30, blog 20, librarian 60, study 40. (These turned out to be wrong, see the logs section below.)
 
 ## The picks
 
@@ -76,6 +79,26 @@ agent:
 auxiliary:
   compression: { provider: custom, model: zai-org/GLM-5.3-Flash }
 ```
+
+## Six weeks later: what the logs say
+
+I published the estimates above on November 17. Since then my gateway logs have kept a record of what the agents really did, and the numbers look nothing like my assumptions.
+
+Start with the homelab agent. Between November 9 and December 23 it handled 58 tasks, and those tasks produced 2,286 model calls. Total input came to about 159 million tokens, output to about 1.7 million. The median input per call was 56K to 59K tokens, and 97 to 98% of that input was read from cache. So one task was about 39 calls, not one. At the DeepSeek prices in this post that is under $3 for the whole period.
+
+The orchestrator tells the same story from the other side. Running on Claude Sonnet, its median input per call was about 274K tokens, 96% of it from cache.
+
+Where I was wrong, specifically:
+
+- I assumed 15K input tokens per turn. The real calls were several times bigger.
+- I assumed 30 homelab turns a day. In reality I sent far fewer tasks, and each one fanned out into dozens of calls.
+- I assumed 80% cache hits and got 97% or more. That is what kept the bill small; without it, this period would not have been under $3.
+
+The lesson I'd pass on: count model calls, not messages, and watch the cache rate first.
+
+One caveat: my logs may not cover every call, and the dollar figure is my calculation from list prices, not an invoice.
+
+Things have also moved since November. The orchestrator moved to Claude through my subscription ([part 3](/blog/running-hermes-on-a-claude-subscription/)) and now runs Opus 5.6. Homelab, librarian and study moved from the 1017 snapshot to the newer DeepSeek-V4.1-Flash-1214. The blog agent still runs GLM-5.3-Flash, which says something about how hard it is to beat for the money.
 
 ## Last thing
 
