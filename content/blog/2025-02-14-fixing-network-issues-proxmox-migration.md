@@ -79,7 +79,7 @@ Two things about these. They are lost at reboot. And if the bridge still holds t
 
 ## Stop it happening again
 
-The root cause of the whole mess is that interface names are derived from the hardware. Proxmox VE ships a tool that pins a name to the card so it survives kernel, driver or systemd updates. I have not run it myself; the details come from the Proxmox host system administration docs (https://pve.proxmox.com/pve-docs/chapter-sysadmin.html).
+The root cause of the whole mess is that interface names are derived from the hardware. Proxmox VE ships a tool that pins a name to the card so it survives kernel, driver or systemd updates. These details come from the [Proxmox administration docs](https://pve.proxmox.com/pve-docs/chapter-sysadmin.html).
 
 ```bash
 pve-network-interface-pinning generate
