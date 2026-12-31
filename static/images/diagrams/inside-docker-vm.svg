@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 404" width="100%" role="img" aria-label="Inside the Docker VM and the agents container">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#CDBFAE" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="860" height="404" rx="14" fill="#FAF6EF"/>
+  <rect x="0" y="0" width="860" height="404" rx="14" fill="url(#dots)"/>
+
+  <!-- Docker VM -->
+  <rect x="24" y="24" width="500" height="290" rx="12" fill="#FAF6EF" stroke="#3B322B" stroke-width="3"/>
+  <text x="44" y="54" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#3B322B">Docker VM</text>
+
+  <rect x="48" y="84" width="144" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="120" y="118" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Traefik</text>
+
+  <rect x="202" y="84" width="144" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="274" y="118" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Socket proxy</text>
+
+  <rect x="356" y="84" width="144" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="428" y="118" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Authelia</text>
+
+  <rect x="48" y="156" width="144" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="120" y="190" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Homepage</text>
+
+  <rect x="202" y="156" width="144" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="274" y="190" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Uptime Kuma</text>
+
+  <rect x="356" y="156" width="144" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="428" y="190" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Dozzle</text>
+
+  <rect x="48" y="228" width="452" height="56" rx="10" fill="#DFE6D5" stroke="#6E7F5C" stroke-width="3"/>
+  <text x="274" y="262" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Everyday apps</text>
+
+  <!-- Agents LXC -->
+  <rect x="548" y="24" width="288" height="356" rx="12" fill="#FAF6EF" stroke="#3B322B" stroke-width="3"/>
+  <text x="568" y="54" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#3B322B">Agents LXC</text>
+
+  <rect x="572" y="84" width="240" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="692" y="118" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Orchestrator</text>
+
+  <rect x="572" y="156" width="104" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="624" y="190" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Homelab</text>
+
+  <rect x="692" y="156" width="120" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="752" y="190" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Blog</text>
+
+  <rect x="572" y="228" width="104" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="624" y="262" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Study</text>
+
+  <rect x="692" y="228" width="120" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="752" y="262" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Librarian</text>
+
+  <rect x="572" y="300" width="240" height="56" rx="10" fill="#DFE6D5" stroke="#6E7F5C" stroke-width="3"/>
+  <text x="692" y="334" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">Shared wiki</text>
+</svg>

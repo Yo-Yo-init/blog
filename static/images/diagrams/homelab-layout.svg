@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="100%" role="img" aria-label="Lab layout diagram">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#CDBFAE" opacity="0.55"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3B322B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="470" rx="14" fill="#FAF6EF"/>
+  <rect x="0" y="0" width="720" height="470" rx="14" fill="url(#dots)"/>
+
+  <!-- Internet -->
+  <rect x="290" y="26" width="140" height="48" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="360" y="57" font-family="system-ui, sans-serif" font-size="20" fill="#3B322B" text-anchor="middle">Internet</text>
+  <line x1="360" y1="74" x2="360" y2="102" stroke="#3B322B" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)"/>
+
+  <!-- NetBird remote path -->
+  <rect x="24" y="106" width="150" height="56" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="99" y="131" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">NetBird</text>
+  <text x="99" y="152" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">remote path</text>
+  <path d="M174 134 H210 V214 H296" fill="none" stroke="#3B322B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+
+  <!-- Router -->
+  <rect x="240" y="106" width="240" height="56" rx="10" fill="#DFE6D5" stroke="#6E7F5C" stroke-width="3"/>
+  <text x="360" y="130" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">Home router</text>
+  <text x="360" y="152" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">AdGuard Home DNS</text>
+  <line x1="360" y1="162" x2="360" y2="188" stroke="#3B322B" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)"/>
+
+  <!-- Switch -->
+  <rect x="300" y="192" width="120" height="44" rx="10" fill="#CDBFAE" stroke="#3B322B" stroke-width="3"/>
+  <text x="360" y="220" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">LAN switch</text>
+  <line x1="360" y1="236" x2="360" y2="262" stroke="#3B322B" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)"/>
+
+  <!-- Hypervisor -->
+  <rect x="60" y="266" width="400" height="188" rx="12" fill="#FAF6EF" stroke="#3B322B" stroke-width="3"/>
+  <text x="80" y="294" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#3B322B">Proxmox node</text>
+
+  <rect x="84" y="310" width="106" height="122" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="137" y="364" font-family="system-ui, sans-serif" font-size="18" fill="#3B322B" text-anchor="middle">Docker</text>
+  <text x="137" y="388" font-family="system-ui, sans-serif" font-size="18" fill="#3B322B" text-anchor="middle">VM</text>
+
+  <rect x="206" y="310" width="110" height="122" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="261" y="364" font-family="system-ui, sans-serif" font-size="18" fill="#3B322B" text-anchor="middle">Agents</text>
+  <text x="261" y="388" font-family="system-ui, sans-serif" font-size="18" fill="#3B322B" text-anchor="middle">LXC</text>
+
+  <rect x="332" y="310" width="106" height="122" rx="10" fill="#F3DACB" stroke="#B5502E" stroke-width="3"/>
+  <text x="385" y="364" font-family="system-ui, sans-serif" font-size="18" fill="#3B322B" text-anchor="middle">Samba</text>
+  <text x="385" y="388" font-family="system-ui, sans-serif" font-size="18" fill="#3B322B" text-anchor="middle">share</text>
+
+  <!-- Switch to media host -->
+  <path d="M420 214 H600 V296" fill="none" stroke="#3B322B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="520" y="300" width="160" height="76" rx="10" fill="#DFE6D5" stroke="#6E7F5C" stroke-width="3"/>
+  <text x="600" y="331" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">Media host</text>
+  <text x="600" y="353" font-family="system-ui, sans-serif" font-size="17" fill="#3B322B" text-anchor="middle">Jellyfin</text>
+
+  <!-- Media host mounts the Samba share -->
+  <path d="M520 345 H438" fill="none" stroke="#3B322B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+  <text x="490" y="336" font-family="system-ui, sans-serif" font-size="14" fill="#3B322B" text-anchor="middle">mounts</text>
+</svg>
