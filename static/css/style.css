@@ -1374,6 +1374,14 @@ h4:hover .header-anchor {
     font-weight: 600;
 }
 
+/* Wide tables scroll inside the column on phones instead of widening the page. */
+@media (max-width: 640px) {
+    .prose table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
 
 /* ==================================================================
    Docs layout

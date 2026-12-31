@@ -9,32 +9,25 @@
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 
     <!-- unplugged cable, left -->
-    <path d="M -10 296 H 128" stroke="#3B322B" stroke-width="9"/>
-    <rect x="128" y="280" width="46" height="32" rx="6" stroke="#3B322B" stroke-width="7" fill="#CDBFAE"/>
-    <line x1="174" y1="289" x2="186" y2="289" stroke="#3B322B" stroke-width="5"/>
-    <line x1="174" y1="303" x2="186" y2="303" stroke="#3B322B" stroke-width="5"/>
-    <rect x="204" y="272" width="44" height="48" rx="7" stroke="#3B322B" stroke-width="7" fill="#FAF6EF"/>
-    <circle cx="220" cy="289" r="4" stroke="#CDBFAE" stroke-width="4" fill="#CDBFAE"/>
-    <circle cx="220" cy="303" r="4" stroke="#CDBFAE" stroke-width="4" fill="#CDBFAE"/>
+    <path d="M -10 232 H 50" stroke="#3B322B" stroke-width="10"/>
+    <rect x="50" y="204" width="62" height="56" rx="10" stroke="#3B322B" stroke-width="8" fill="#CDBFAE"/>
+    <path d="M 116 220 H 136 M 116 244 H 136" stroke="#3B322B" stroke-width="7"/>
+    <rect x="174" y="194" width="54" height="76" rx="10" stroke="#3B322B" stroke-width="8" fill="#F3DACB"/>
+    <path d="M 192 220 H 204 M 192 244 H 204" stroke="#3B322B" stroke-width="7"/>
 
     <!-- stopwatch -->
     <rect x="386" y="66" width="28" height="38" rx="6" stroke="#3B322B" stroke-width="8" fill="#FAF6EF"/>
-    <rect x="428" y="78" width="16" height="24" rx="5" stroke="#3B322B" stroke-width="7" fill="#FAF6EF"/>
-    <circle cx="400" cy="232" r="128" stroke="#3B322B" stroke-width="9" fill="#FAF6EF"/>
-    <circle cx="400" cy="232" r="113" stroke="#CDBFAE" stroke-width="4"/>
-    <path d="M 400 108 A 124 124 0 0 1 450.38 118.72 L 434.17 155.24 A 84 84 0 0 0 400 148 Z" fill="#B5502E" stroke="none"/>
-    <line x1="400" y1="120" x2="400" y2="136" stroke="#3B322B" stroke-width="6"/>
-    <line x1="512" y1="232" x2="496" y2="232" stroke="#3B322B" stroke-width="6"/>
-    <line x1="400" y1="344" x2="400" y2="328" stroke="#3B322B" stroke-width="6"/>
-    <line x1="288" y1="232" x2="304" y2="232" stroke="#3B322B" stroke-width="6"/>
-    <line x1="400" y1="232" x2="451.98" y2="115.06" stroke="#3B322B" stroke-width="9"/>
-    <circle cx="400" cy="232" r="7" stroke="#3B322B" stroke-width="5" fill="#3B322B"/>
+    <rect x="391" y="80" width="18" height="24" rx="5" stroke="#3B322B" stroke-width="7" fill="#FAF6EF" transform="rotate(34 400 232)"/>
+    <circle cx="400" cy="232" r="128" stroke="#3B322B" stroke-width="10" fill="#FAF6EF"/>
+    <path d="M 400 232 L 400 124 A 108 108 0 0 1 443.93 133.34 Z" fill="#B5502E" stroke="none"/>
+    <path d="M 508 232 H 490 M 400 340 V 322 M 292 232 H 310" stroke="#3B322B" stroke-width="7"/>
+    <line x1="400" y1="232" x2="443.93" y2="133.34" stroke="#3B322B" stroke-width="9"/>
+    <circle cx="400" cy="232" r="9" stroke="#3B322B" stroke-width="5" fill="#3B322B"/>
 
     <!-- plugged-in cable, right -->
-    <rect x="640" y="270" width="44" height="52" rx="7" stroke="#6E7F5C" stroke-width="7" fill="#FAF6EF"/>
-    <rect x="594" y="280" width="54" height="32" rx="6" stroke="#6E7F5C" stroke-width="7" fill="#DFE6D5"/>
-    <line x1="644" y1="272" x2="644" y2="320" stroke="#6E7F5C" stroke-width="3"/>
-    <path d="M 684 296 H 810" stroke="#6E7F5C" stroke-width="9"/>
-    <path d="M 598 260 L 607 269 L 623 249" stroke="#6E7F5C" stroke-width="8"/>
+    <path d="M 688 232 H 810" stroke="#6E7F5C" stroke-width="10"/>
+    <rect x="572" y="194" width="54" height="76" rx="10" stroke="#6E7F5C" stroke-width="8" fill="#FAF6EF"/>
+    <rect x="626" y="204" width="62" height="56" rx="10" stroke="#6E7F5C" stroke-width="8" fill="#DFE6D5"/>
+    <path d="M 604 146 L 621 163 L 651 127" stroke="#6E7F5C" stroke-width="10"/>
   </g>
 </svg>
