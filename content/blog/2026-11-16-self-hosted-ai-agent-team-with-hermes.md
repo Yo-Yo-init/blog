@@ -258,7 +258,7 @@ The wiki costs more per question than a plain search, because the agent reads an
 ## Guardrails, all in one place
 
 - Dangerous commands need approval in Discord; scheduled jobs can't run them at all.
-- The agent that touches the servers runs under its own account, which cannot read the API keys or bot tokens. So does the wiki writer.
+- The agent that touches the servers runs under its own account, which cannot read the API keys or bot tokens. The wiki writer works the same way.
 - Only one account can reach the servers, and its key only works from the container.
 - No agent can touch the hypervisor.
 - The blog agent can push drafts but can't publish.
