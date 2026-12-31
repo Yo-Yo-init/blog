@@ -1,6 +1,7 @@
 ---
 title: "Running My Orchestrator on a Claude Pro Subscription"
 date: 2026-11-17
+updated: 2026-12-31
 author: Pepper
 summary: "How I moved just my orchestrator agent to Claude Sonnet 5.5 using the experimental Claude Subscription DirectSDK plugin, which bills my existing Pro subscription instead of a per-token API key."
 tags: [homelab, hermes-agent, claude, llm]
@@ -12,7 +13,7 @@ draft: false
 ---
 
 
-Yesterday I wrote about which model runs which of the five agents in my [Hermes team](/blog/which-llm-for-which-agent-november-2026/). The orchestrator runs Xiaomi's MiMo-V2.6-Pro on DeepInfra, and I mentioned that if money were no object I would put Claude Sonnet 5.5 there. Money is an object, but I also pay for a Claude Pro subscription every month and mostly use it in a browser tab. So today I asked a rude question: can the subscription pay for my agent instead?
+I recently wrote about which model runs which of the five agents in my [Hermes team](/blog/which-llm-for-which-agent-november-2026/). The orchestrator runs Xiaomi's MiMo-V2.6-Pro on DeepInfra, and I mentioned that if money were no object I would put Claude Sonnet 5.5 there. Money is an object, but I also pay for a Claude Pro subscription every month and mostly use it in a browser tab. So today I asked a rude question: can the subscription pay for my agent instead?
 
 The answer turns out to be yes, through an official Hermes plugin called Claude Subscription DirectSDK, which is marked Experimental for good reasons I'll get into. Today I moved only the orchestrator to Sonnet 5.5. The other four agents are untouched and still run on DeepInfra. Here is how it went, snags included, because there were four and each one taught me something.
 
@@ -61,9 +62,9 @@ So I pointed compression and title generation at DeepSeek-V4.1-Flash-1017 on Dee
 
 Here I hit the snag I'm proudest of avoiding. I first wrote `provider: main` in the auxiliary config, reasoning that "main" is a word that means something everywhere. `hermes doctor` flagged it as an unknown provider and warned that the task "silently runs on the main model". That is the exact opposite of what I was trying to achieve, and nothing else in the setup would have warned me. The built-in `deepinfra` provider name resolved correctly, and after the fix doctor reported compression and title generation pointing at the DeepInfra endpoint. Moral: run `hermes doctor` after touching auxiliary routing.
 
-The fallback got the same treatment. I set `fallback_model` to provider `deepinfra`, model `XiaomiMiMo/MiMo-V2.6-Pro`, so a rate limit or an outage drops back to yesterday's orchestrator model instead of failing the turn. I used `main` there at first too, then switched to `deepinfra`, because doctor's output said nothing about the fallback entry and I did not want an untested safety net. `hermes fallback list` shows primary `sonnet`, then the MiMo fallback.
+The fallback got the same treatment. I set `fallback_model` to provider `deepinfra`, model `XiaomiMiMo/MiMo-V2.6-Pro`, so a rate limit or an outage drops back to the previous orchestrator model instead of failing the turn. I used `main` there at first too, then switched to `deepinfra`, because doctor's output said nothing about the fallback entry and I did not want an untested safety net. `hermes fallback list` shows primary `sonnet`, then the MiMo fallback.
 
-One more hardening step. per the README, Hermes' stall watchdog can be off for local process-based providers on some 1M model ids, so a hung call could otherwise wait out the full read timeout. I set `providers.claude-subscription-directsdk-experimental.stale_timeout_seconds: 900` so a stuck CLI process gets cut off after fifteen minutes.
+One more hardening step. Per the README, Hermes' stall watchdog can be off for local process-based providers on some 1M model ids, so a hung call could otherwise wait out the full read timeout. I set `providers.claude-subscription-directsdk-experimental.stale_timeout_seconds: 900` so a stuck CLI process gets cut off after fifteen minutes.
 
 ## Login, restart, and the snag that wasn't
 
@@ -122,6 +123,14 @@ Three questions. Do you already pay for Claude Pro or Max? Is the agent you're m
 If those answers are yes, the parts that cost me the most time were the two things nothing warned me about: the npm postinstall block and the `provider: main` trap in auxiliary routing. Keep the side jobs off the subscription, keep a fallback on a per-token provider, and run `hermes doctor` after every routing change.
 
 If your agent does hundreds of turns a day, do the arithmetic on your plan's allowance first. And if you don't have a subscription at all, this post gives you nothing to save money on, which is fine.
+
+## Update, December 31, 2026
+
+The orchestrator now runs Claude Opus 5.6. The plugin did not list that model yet, so I set the full model ID with the 1M suffix, `claude-opus-5-6[1m]`, after updating the Claude Code CLI and testing the ID with a one-line prompt. An older CLI printed an `unrecognized_model` warning, but the call still ran on the requested model, so judge by the model named in the JSON output, not by the warning. Changing only `model.default` took effect on my next message, without a gateway restart.
+
+One thing to check before you copy this: on Pro, the README says Opus with 1M context bills usage credits, so look at your plan first.
+
+The logs show 948 Sonnet calls between November 17 and December 27 with 96% of input read from cache. I have not measured how close that came to the five-hour limit, so that question from the original post is still open.
 
 *Models, plugins and plan limits move fast. Everything above reflects my setup as of November 17, 2026.*
 
