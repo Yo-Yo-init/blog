@@ -1,6 +1,7 @@
 ---
 title: "Fixing Network Issues After a Proxmox Physical Migration"
 date: 2025-02-14
+updated: 2026-12-31
 summary: "When you move a Proxmox boot drive to new hardware, the network interface names change and the bridge breaks. Here's how to fix it."
 tags: [proxmox, networking, troubleshooting]
 image: /static/images/thumbnails/fixing-network-issues-proxmox-migration.svg
@@ -8,138 +9,86 @@ hero_alt: "Line drawing of two servers with a virtual machine cube hopping betwe
 draft: false
 ---
 
-When you move a Proxmox boot drive to a new server, the physical "path" to your network card changes. Because Proxmox uses **Predictable Network Interface Names**, the old name (e.g., `enp3s0`) likely doesn't exist on the new motherboard, causing the bridge to fail and leaving you with no Web GUI access.
+When you move a Proxmox boot drive to new hardware, the physical path to the network card changes. Proxmox uses predictable network interface names, so the name the old board gave the port may not exist on the new one. The bridge is left without ports, the host has no network, and the web GUI is gone. Here is the fix from the local console.
 
-Here is a step-by-step guide to fixing your `/etc/network/interfaces` file from the local console.
+## 1. Find the new interface name
 
----
+```bash
+ip link show
+```
 
-## Phase 1: Identify the New Hardware
+Look for an entry starting with `en` (eno1, enp1s0). If the cable is plugged in, that interface should say `LOWER_UP`. Ignore `lo` and `vmbr0`. Write the name down exactly; a typo here is the easiest way to lose another half hour.
 
-Before editing the file, you must find out what the new server calls its network ports.
+## 2. Back up and edit the configuration
 
-1. **List all interfaces:**
-    
-    ```bash
-    ip link show
-    ```
-    
-2. **Find the "Up" interface:** Look for an entry starting with `en...` (e.g., `enp0s31f6` or `eno1`).
-    
-    - **Tip:** If the cable is plugged in, that interface should say `LOWER_UP`.
-        
-    - **Note:** Ignore `lo` (loopback) and `vmbr0` (the bridge).
-        
-3. **Write down the name exactly.** (Watch out for `6` vs `s` or `0` vs `o`).
-    
+```bash
+cp /etc/network/interfaces /etc/network/interfaces.bak
+nano /etc/network/interfaces
+```
 
----
-
-## Phase 2: Edit the Configuration
-
-Use the `nano` text editor to map the old configuration to the new hardware name.
-
-1. **Open the file:**
-    
-    ```bash
-    nano /etc/network/interfaces
-    ```
-    
-2. **Update the Physical Interface:** Look for the line that defines the physical port. It usually looks like this:
-    
-    ```
-    iface OLD_NAME inet manual
-    ```
-    
-    Change `OLD_NAME` to your **New Name** found in Phase 1.
-    
-3. **Update the Bridge Ports:** Look for the `vmbr0` section and find the `bridge-ports` line.
-    
-    ```
-    auto vmbr0
-    iface vmbr0 inet static
-        address 192.168.1.100/24
-        gateway 192.168.1.1
-        bridge-ports OLD_NAME
-        bridge-stp off
-        bridge-fd 0
-    ```
-    
-    Change `OLD_NAME` to your **New Name** here as well.
-    
-
----
-
-## Phase 3: A "Clean" Configuration Template
-
-If your file is messy, here is what a standard, clean Proxmox single-NIC configuration should look like. You can use this as a template:
+Replace the old name in both places: the manual interface line and the `bridge-ports` line of the bridge. A clean single-NIC file looks like this:
 
 ```
-# Loopback interface
 auto lo
 iface lo inet loopback
 
-# The physical interface (No IP assigned here!)
-iface enp0s31f6 inet manual
+iface enp1s0 inet manual
 
-# The virtual bridge (This is where your IP goes)
 auto vmbr0
 iface vmbr0 inet static
-        address 192.168.1.100/24
-        gateway 192.168.1.1
-        bridge-ports enp0s31f6
+        address 192.0.2.10/24
+        gateway 192.0.2.1
+        bridge-ports enp1s0
         bridge-stp off
         bridge-fd 0
 ```
 
----
-
-## Phase 4: Apply and Test
-
-1. **Save and Exit:** Press `Ctrl + O`, then `Enter`, then `Ctrl + X`.
-    
-2. **Apply the changes:**
-    
-    ```bash
-    ifreload -a
-    ```
-    
-    _If `ifreload` is not found, use `systemctl restart networking`._
-    
-3. **Verify the Bridge:**
-    
-    ```bash
-    ip addr show vmbr0
-    ```
-    
-    Ensure it shows the correct IP and says `state UP`.
-    
-4. **Test Connectivity:**
-    
-    ```bash
-    ping -c 3 8.8.8.8
-    ```
-    
-
----
-
-## Troubleshooting Common Issues
-
-| **Issue** | **Cause** | **Fix** |
-|---|---|---|
-| **"Device not found"** | Typo in the name | Re-run `ip link` and check for `6` vs `s`. |
-| **State "UNKNOWN"** | Bridge has no ports | Ensure `bridge-ports` name matches the physical `iface` name exactly. |
-| **No Ping to Router** | Wrong Gateway | Double check the `gateway` line matches your router's IP. |
-| **Multiple NICs** | Plugged into wrong port | Move the ethernet cable to the other physical port or update the config to the other `en...` name. |
-
----
-
-### Pro-Tip: The "Master" Reset
-
-If you get completely stuck and cannot get the network up, you can temporarily assign an IP directly to the physical card just to get into the shell or download tools:
+## 3. Apply and test
 
 ```bash
-ip addr add 192.168.1.100/24 dev enp0s31f6
-ip link set enp0s31f6 up
-ip route add default via 192.168.1.1
+ifreload -a
 ```
+
+If `ifreload` is not found, use `systemctl restart networking`. Then confirm the bridge is up with the right address:
+
+```bash
+ip addr show vmbr0
+```
+
+Test in three steps, in this order:
+
+```bash
+ping -c 3 192.0.2.1     # the gateway
+ping -c 3 1.1.1.1       # any public address
+ping -c 3 example.com   # a name lookup
+```
+
+If the gateway ping fails, recheck `bridge-ports` and the gateway line. If the public address fails but the gateway works, routing is the problem. If example.com fails but 1.1.1.1 works, DNS is.
+
+## 4. If you are locked out
+
+With no working bridge, emergency commands can make the host reachable just long enough to fix the file:
+
+```bash
+ip addr add 192.0.2.10/24 dev enp1s0
+ip link set enp1s0 up
+ip route add default via 192.0.2.1
+```
+
+Two things about these. They are lost at reboot. And if the bridge still holds the NIC, release it first with `ip link set <nic> nomaster`.
+
+## Stop it happening again
+
+The root cause of the whole mess is that interface names are derived from the hardware. Proxmox VE ships a tool that pins a name to the card so it survives kernel, driver or systemd updates. I have not run it myself; the details come from the Proxmox host system administration docs (https://pve.proxmox.com/pve-docs/chapter-sysadmin.html).
+
+```bash
+pve-network-interface-pinning generate
+```
+
+Optional flags: `--interface enp1s0` pins a single interface, and `--target-name` picks the exact name to pin it to. The tool writes `.link` files and `.new` versions of the config files it touched, which you review before anything is applied:
+
+```bash
+diff -y /etc/network/interfaces /etc/network/interfaces.new
+```
+
+Applying the pin takes a reboot. Know what it does and does not do: it ties the name to the current card, so new hardware still needs a new pin. What it protects against is the interface changing name after a kernel, driver or systemd update.
