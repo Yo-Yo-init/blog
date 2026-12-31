@@ -47,7 +47,7 @@ Fill in the form:
 - **Name:** something recognizable, like `homelab dns`.
 - **Nameserver IP:** the address from Step 1.
 - **Port:** leave this as `53` (unless you changed your DNS server's port).
-- **Distribution Groups:** a group containing your remote devices (the docs recommend distributing to a dedicated group of peers rather than everything).
+- **Distribution Groups:** the group that contains your remote devices.
 
 **The critical part: match domains.** Enter your root domain name.
 

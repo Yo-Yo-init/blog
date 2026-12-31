@@ -52,7 +52,7 @@ Use whatever path fits your setup; the name `snippets` is the only part that mat
 
 ## 3. Mount the folder and share a Docker network
 
-Edit NPM's `docker-compose.yml` so it gets the snippets volume and joins a network that Authelia can also reach. If your Authelia container is already on a shared network (I call mine `proxy_net`), just attach NPM to it:
+Edit NPM's `docker-compose.yml` so it gets the snippets volume and joins a network that Authelia can also reach. If your Authelia container is already on a shared network (called `proxy_net` here), just attach NPM to it:
 
 ```yaml
 services:
@@ -185,7 +185,7 @@ location / {
 
 5. Click **Save**.
 
-One critical detail: once you define your own `location /` block, NPM no longer adds its generated `proxy_pass`, so the block must contain one. But you don't have to repeat your service's address: `$forward_scheme`, `$server` and `$port` are NPM variables that carry the scheme, hostname and port you entered in the Details tab, so the same block works for every host unchanged. This is the setup Authelia documents in its [NGINX Proxy Manager integration guide](https://www.authelia.com/integration/proxies/nginx-proxy-manager/), which is worth a read for the screenshots alone.
+One critical detail: once you define your own `location /` block, NPM no longer adds its generated `proxy_pass`, so the block must contain one. But you don't have to repeat your service's address: `$forward_scheme`, `$server` and `$port` are NPM variables that carry the scheme, hostname and port you entered in the Details tab, so the same block works for every host unchanged. This is the setup Authelia documents in its [NGINX Proxy Manager integration guide](https://www.authelia.com/integration/proxies/nginx-proxy-manager/).
 
 Repeat the paste for each host you want behind the login wall. Hosts without the block stay unprotected, and the Authelia login portal host itself must be left unprotected (nothing in its Advanced tab), or you'll get a redirect loop.
 
@@ -195,9 +195,9 @@ Repeat the paste for each host you want behind the login wall. Hosts without the
 - **Login loop**: Authelia keeps bouncing you back to the login page. Check that `configuration.yml` has the correct `domain` set and the cookie settings match your setup (`secure: true` only works behind HTTPS).
 - **Websockets failing**: Home Assistant or Portainer disconnects constantly? Make sure `include /snippets/websocket.conf;` is present in that host's Advanced tab.
 
-## 7. Two things that bypass the login wall
+## 7. Two things to get right before you trust it
 
-- **Another proxy in front of NPM.** If a second proxy (a Cloudflare tunnel, a wireguard-side nginx) forwards requests into NPM, read the [trusted proxies and integration security section](https://www.authelia.com/integration/proxies/nginx/#trusted-proxies-and-integration-security) of Authelia's NGINX guide. Configure only the exact addresses of your proxies (one `set_realip_from` line each) and never trust a whole private range: anything inside the range could then forge the client IP Authelia sees.
+- **Another proxy in front of NPM.** If a second proxy (a Cloudflare tunnel, a wireguard-side nginx) forwards requests into NPM, read the [trusted proxies and integration security section](https://www.authelia.com/integration/proxies/nginx/#trusted-proxies-and-integration-security) of Authelia's NGINX guide. Configure only the exact addresses of your proxies (one `set_real_ip_from` line each) and never trust a whole private range: anything inside the range could then forge the client IP Authelia sees.
 - **Custom Locations.** Locations you add in NPM's **Custom Locations** tab are not checked by Authelia for authorization, as the integration guide notes, so they walk straight past your login wall. If you need a custom location, define it in the Advanced tab instead, inside a location block that includes the authrequest snippet.
 
 ## Checklist
