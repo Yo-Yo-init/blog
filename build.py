@@ -64,6 +64,16 @@ OG_POST_SIZE = (1200, 675)
 # but is noindex and left out of the sitemap.
 TAG_MIN_POSTS_INDEXED = 2
 
+# Posts that no longer exist. Their URLs used to be live, so old links and search
+# results still point at them; each one 301s to the closest surviving page. These
+# slugs generate no pages any more, so they cannot collide with the per-page rules.
+REDIRECT_REMOVED_POSTS = {
+    "homelab-from-scratch": "/blog/homelab-blueprint/",
+    "homelab-architecture-guide": "/blog/homelab-blueprint/",
+    "expanding-linux-vm-partitions": "/blog/",
+    "maintaining-pihole": "/docs/network-and-dns/",
+}
+
 
 def _categories_with_counts() -> list[dict]:
     """Sidebar rows, counted from the same tags that define the categories."""
@@ -366,6 +376,12 @@ def _write_redirects(pages: list[str]) -> None:
     rules = [f"{p.rstrip('/')} {p} 301" for p in pages if p != "/" and p.endswith("/")]
     # The old how-to-write-posts doc moved into README.md; send its URLs to the docs index.
     rules += ["/docs/getting-started /docs/ 301", "/docs/getting-started/ /docs/ 301"]
+    # Removed posts: emit both the bare and the trailing-slash form.
+    rules += [
+        f"/blog/{slug}{suffix} {target} 301"
+        for slug, target in sorted(REDIRECT_REMOVED_POSTS.items())
+        for suffix in ("", "/")
+    ]
     (DIST / "_redirects").write_text("\n".join(rules) + "\n", encoding="utf-8")
 
 

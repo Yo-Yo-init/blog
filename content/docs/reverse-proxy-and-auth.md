@@ -1,54 +1,43 @@
 ---
 title: "Reverse proxy and auth"
 order: 3
-updated: 2026-11-22
+updated: 2026-12-31
 ---
 
-Every web service I expose goes through Nginx Proxy Manager (NPM), and the ones that need a login go through Authelia first.
+My web apps are served through Traefik on the Docker VM, and most of them sit behind Authelia.
 
-## Nginx Proxy Manager
+## Traefik
 
-NPM runs as a container from the `jc21/nginx-proxy-manager` image on the Docker VM. It publishes ports 80 and 443 for traffic and 81 for the admin UI. The Compose folder holds `data/`, `letsencrypt/` and a `snippets/` folder that I added for Authelia.
-
-- Volumes: `./data:/data`, `./letsencrypt:/etc/letsencrypt` and `./snippets:/snippets`.
-- Network: an external Docker network named `npm_network`. Authelia has to join the same one.
+Traefik replaced Nginx Proxy Manager in December 2026. It ends TLS for the whole domain with one wildcard Let's Encrypt certificate from the DNS challenge, so adding a subdomain needs no new certificate step. It finds local containers through a Docker socket proxy, not through a mounted Docker socket, and apps running on other hosts are listed in a static file of routes.
 
 ## Authelia
 
-Authelia answers nginx's `auth_request` and passes the verified user to the backend as `Remote-User`, `Remote-Groups`, `Remote-Name` and `Remote-Email` headers. It listens on port 9091 inside the shared network, and the check endpoint is `http://authelia:9091/api/authz/auth-request`.
+Authelia sits in front of most apps as a forward-auth middleware. Traefik asks Authelia whether the request is logged in; if it is not, Authelia takes over the response and shows the login page. After a login, Authelia passes the verified user to the app in the `Remote-User`, `Remote-Groups`, `Remote-Email` and `Remote-Name` headers.
 
-In its `configuration.yml` the `domain` setting and the cookie handling (`secure: true` or `false`) decide whether login works at all.
+One middleware definition covers every protected app:
 
-## The four snippets
-
-Using NPM's Advanced tab switches off its default proxy headers, so the snippets put them back and add the auth check.
-
-- `authelia-location.conf` defines an internal `location` that proxies to the Authelia check endpoint.
-- `authelia-authrequest.conf` enforces the check and maps the response into the `Remote-*` headers.
-- `proxy.conf` re-sets `Host`, `X-Forwarded-*` and `X-Real-IP`.
-- `websocket.conf` adds the upgrade headers that some apps need for live updates.
-
-In the Advanced tab of each protected proxy host:
-
-```nginx
-include /snippets/authelia-location.conf;
-
-location / {
-    include /snippets/authelia-authrequest.conf;
-    include /snippets/proxy.conf;
-    include /snippets/websocket.conf;
-    proxy_pass http://<SERVICE_HOST>:<SERVICE_PORT>;
-}
+```yaml
+http:
+  middlewares:
+    authelia:
+      forwardAuth:
+        address: http://authelia:9091/api/authz/forward-auth
+        trustForwardHeader: true
+        authResponseHeaders:
+          - Remote-User
+          - Remote-Groups
+          - Remote-Email
+          - Remote-Name
 ```
 
-The `proxy_pass` line has to be edited by hand to the real host and port of the service. The full walkthrough is in [Protecting NPM Hosts with Authelia Snippets](/blog/protecting-npm-hosts-with-authelia/).
+This follows the [Authelia Traefik integration guide](https://www.authelia.com/integration/proxies/traefik/). Set the trusted proxy addresses narrowly: Traefik only passes forwarded headers on from proxies you list, and trusting a whole subnet means any host in that subnet can forge them.
 
-## When it breaks
+## Apps without Authelia
 
-- **500 error:** nginx cannot reach Authelia. Check the container name in `authelia-location.conf` and that both containers are on `npm_network`.
-- **Login loop:** the `domain` in `configuration.yml` is wrong, or the cookie `secure` setting does not match how you reach the site.
-- **Websockets failing:** the `websocket.conf` include is missing from the Advanced tab.
+A few apps skip Authelia and use their own accounts instead. Their phone or e-reader clients cannot do a browser login, so a login gate in front of them would lock those clients out.
 
 ## Status
 
-Draft. Taken from my working notes on the setup, which have not been reviewed yet.
+Status: matches the lab as of December 2026.
+
+The old Nginx Proxy Manager method is in [Protecting NPM Hosts with Authelia Snippets](/blog/protecting-npm-hosts-with-authelia/).
