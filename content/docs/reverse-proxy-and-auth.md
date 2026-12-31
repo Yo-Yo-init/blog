@@ -4,7 +4,7 @@ order: 3
 updated: 2026-12-31
 ---
 
-Every web service I expose goes through Traefik on the Docker VM, and most of them go through Authelia first.
+My web apps are served through Traefik on the Docker VM, and most of them sit behind Authelia.
 
 ## Traefik
 

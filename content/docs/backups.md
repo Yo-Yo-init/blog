@@ -8,7 +8,7 @@ What gets backed up, and what I check before touching a machine.
 
 ## Hypervisor guests
 
-A weekly Proxmox backup job covers the guests on the hypervisor. It runs in snapshot mode with ZSTD compression.
+A weekly Proxmox backup job covers the main guests on the hypervisor. It runs in snapshot mode with ZSTD compression.
 
 Snapshots and restores on the hypervisor are always done by hand, by me. The AI agents have no access to it, on purpose.
 
