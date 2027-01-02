@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A monitor showing a rising line graph and one small green dot">
+  <defs>
+    <pattern id="dotgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.6" fill="#C9B8A2" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#FAF6EF"/>
+  <rect width="800" height="450" fill="url(#dotgrid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 352 346 L 340 396 H 460 L 448 346" stroke="#3B322B" stroke-width="8" fill="#CDBFAE"/>
+    <path d="M 290 400 H 510" stroke="#3B322B" stroke-width="10" fill="none"/>
+    <rect x="150" y="44" width="500" height="302" rx="18" stroke="#3B322B" stroke-width="10" fill="#FAF6EF"/>
+    <path d="M 200 110 H 588" stroke="#CDBFAE" stroke-width="4" fill="none"/>
+    <path d="M 200 170 H 588" stroke="#CDBFAE" stroke-width="4" fill="none"/>
+    <path d="M 200 230 H 588" stroke="#CDBFAE" stroke-width="4" fill="none"/>
+    <path d="M 200 262 L 256 244 L 306 254 L 356 214 L 408 226 L 460 170 L 512 184 L 592 128 L 592 292 H 200 Z" fill="#F3DACB" stroke="none"/>
+    <path d="M 200 262 L 256 244 L 306 254 L 356 214 L 408 226 L 460 170 L 512 184 L 592 128" stroke="#B5502E" stroke-width="10" fill="none"/>
+    <path d="M 200 84 V 292 H 592" stroke="#3B322B" stroke-width="7" fill="none"/>
+    <circle cx="592" cy="128" r="9" stroke="#B5502E" stroke-width="6" fill="#FAF6EF"/>
+    <circle cx="624" cy="320" r="7" stroke="#6E7F5C" stroke-width="4" fill="#6E7F5C"/>
+
+  </g>
+</svg>

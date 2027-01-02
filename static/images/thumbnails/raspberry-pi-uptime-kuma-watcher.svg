@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A lighthouse on a circuit board shining on a dark server rack">
+  <defs>
+    <pattern id="dotgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.6" fill="#C9B8A2" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#FAF6EF"/>
+  <rect width="800" height="450" fill="url(#dotgrid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 226 110 L 560 98 V 222.4 Z" fill="#F3DACB" stroke="none"/>
+    <rect x="560" y="92" width="168" height="304" rx="12" stroke="#3B322B" stroke-width="10" fill="#3B322B"/>
+    <rect x="580" y="114" width="128" height="36" rx="5" stroke="#CDBFAE" stroke-width="4" fill="#3B322B"/>
+    <path d="M 596 132 H 640" stroke="#CDBFAE" stroke-width="5" fill="none"/>
+    <circle cx="690" cy="132" r="4" stroke="#CDBFAE" stroke-width="3" fill="#3B322B"/>
+    <rect x="580" y="168" width="128" height="36" rx="5" stroke="#CDBFAE" stroke-width="4" fill="#3B322B"/>
+    <path d="M 596 186 H 640" stroke="#CDBFAE" stroke-width="5" fill="none"/>
+    <circle cx="690" cy="186" r="4" stroke="#B5502E" stroke-width="3" fill="#B5502E"/>
+    <rect x="580" y="222" width="128" height="36" rx="5" stroke="#CDBFAE" stroke-width="4" fill="#3B322B"/>
+    <path d="M 596 240 H 640" stroke="#CDBFAE" stroke-width="5" fill="none"/>
+    <circle cx="690" cy="240" r="4" stroke="#CDBFAE" stroke-width="3" fill="#3B322B"/>
+    <rect x="580" y="276" width="128" height="36" rx="5" stroke="#CDBFAE" stroke-width="4" fill="#3B322B"/>
+    <path d="M 596 294 H 640" stroke="#CDBFAE" stroke-width="5" fill="none"/>
+    <circle cx="690" cy="294" r="4" stroke="#CDBFAE" stroke-width="3" fill="#3B322B"/>
+    <rect x="580" y="330" width="128" height="36" rx="5" stroke="#CDBFAE" stroke-width="4" fill="#3B322B"/>
+    <path d="M 596 348 H 640" stroke="#CDBFAE" stroke-width="5" fill="none"/>
+    <circle cx="690" cy="348" r="4" stroke="#CDBFAE" stroke-width="3" fill="#3B322B"/>
+    <path d="M 560 98 H 728 V 279 L 560 222.4 Z" fill="#F3DACB" opacity="0.32" stroke="none"/>
+    <path d="M 500 402 H 770" stroke="#3B322B" stroke-width="9" fill="none"/>
+    <rect x="50" y="346" width="350" height="62" rx="10" stroke="#6E7F5C" stroke-width="9" fill="#DFE6D5"/>
+    <path d="M 84 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 110 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 136 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 162 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 188 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 214 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 240 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 266 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 292 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 318 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 344 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 370 408 V 422" stroke="#6E7F5C" stroke-width="7" fill="none"/>
+    <path d="M 74 377 H 118 M 286 366 H 330 L 346 384 H 376 M 286 390 H 318" stroke="#6E7F5C" stroke-width="6" fill="none"/>
+    <circle cx="74" cy="377" r="5" stroke="#6E7F5C" stroke-width="4" fill="#FAF6EF"/>
+    <circle cx="376" cy="384" r="5" stroke="#6E7F5C" stroke-width="4" fill="#FAF6EF"/>
+    <path d="M 162 346 L 180 152 H 264 L 282 346 Z" stroke="#3B322B" stroke-width="9" fill="#FAF6EF"/>
+    <path d="M 176.5 190 H 267.5 L 271.5 234 H 172.5 Z M 168 278 H 276 L 280 322 H 164 Z" fill="#B5502E" stroke="none"/>
+    <path d="M 162 346 L 180 152 H 264 L 282 346 Z" stroke="#3B322B" stroke-width="9" fill="none"/>
+    <path d="M 164 152 H 280" stroke="#3B322B" stroke-width="10" fill="none"/>
+    <rect x="194" y="86" width="56" height="62" rx="4" stroke="#3B322B" stroke-width="8" fill="#F3DACB"/>
+    <circle cx="222" cy="116" r="11" stroke="#B5502E" stroke-width="6" fill="#B5502E"/>
+    <path d="M 184 86 L 222 48 L 260 86 Z" stroke="#3B322B" stroke-width="9" fill="#CDBFAE"/>
+
+  </g>
+</svg>

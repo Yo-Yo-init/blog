@@ -1,0 +1,141 @@
+# Five homelab alerts for Grafana. Explained at https://chililab.dev/blog/grafana-alerts-to-discord/
+# Save as grafana/provisioning/alerting/rules.yml. Needs a Prometheus data source with uid: prometheus
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: homelab-alerts
+    folder: Homelab
+    interval: 1m
+    rules:
+      - uid: target-down
+        title: Host or stats collector down
+        condition: B
+        for: 5m
+        noDataState: Alerting
+        execErrState: Alerting
+        annotations:
+          summary: 'No stats from {{ $labels.job }} on {{ $labels.instance }}'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: min by (job, instance) (up)
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: lt, params: [1] }
+
+      - uid: low-disk
+        title: Low disk space
+        condition: B
+        for: 15m
+        noDataState: OK
+        execErrState: OK
+        annotations:
+          summary: '{{ $labels.instance }} {{ $labels.mountpoint }} has {{ humanizePercentage $values.A.Value }} free'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 900, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                min by (instance, mountpoint) (
+                node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|fuse.lxcfs",mountpoint!~"/boot.*"}
+                / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|fuse.lxcfs",mountpoint!~"/boot.*"})
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: lt, params: [0.15] }
+
+      - uid: low-memory
+        title: Low memory
+        condition: B
+        for: 10m
+        noDataState: OK
+        execErrState: OK
+        annotations:
+          summary: '{{ $labels.instance }} has {{ humanizePercentage $values.A.Value }} of its memory available'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 900, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                min by (instance) (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: lt, params: [0.10] }
+
+      - uid: container-oom
+        title: Container ran out of memory
+        condition: B
+        for: 0m
+        noDataState: OK
+        execErrState: OK
+        annotations:
+          summary: 'Container {{ $labels.name }} on {{ $labels.instance }} hit its memory limit in the last 15 minutes'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 900, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                sum by (instance, name) (increase(container_oom_events_total{name!=""}[15m]))
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0] }
+
+      - uid: proxmox-storage-high
+        title: Proxmox storage filling up
+        condition: B
+        for: 15m
+        noDataState: OK
+        execErrState: OK
+        annotations:
+          summary: '{{ $labels.id }} is {{ humanizePercentage $values.A.Value }} full'
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 900, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                max by (id) (pve_disk_usage_bytes{id=~"(storage|lxc|qemu)/.*"}
+                / pve_disk_size_bytes{id=~"(storage|lxc|qemu)/.*"})
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0.85] }
