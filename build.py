@@ -57,7 +57,7 @@ SITE_URL = "https://chililab.dev"
 # Social cards. Facebook, LinkedIn and X ignore SVG og:images, so each SVG hero
 # has a PNG twin in static/images/og/ (made by scripts/make_og_images.py).
 OG_DIR = ROOT / "static" / "images" / "og"
-OG_SITE_IMAGE = ("/static/images/og/site.png", 640, 640)   # square, for pages without a hero
+OG_SITE_IMAGE = ("/static/images/og/site.png", 1200, 630)   # brand card, for pages without a hero
 OG_POST_SIZE = (1200, 675)
 
 # A tag page with fewer posts than this is thin content: it still exists (chips link to it)

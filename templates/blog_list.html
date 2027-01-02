@@ -29,10 +29,23 @@
             {% if topics %}
             <div class="filter-bar">
                 <a href="/blog/" class="filter-pill {% if not active_tag and not active_category %}active{% endif %}">All</a>
-                {% for topic in topics %}
+                {# The most used tags, plus the active one; the rest sits behind "More tags". #}
+                {% set top = topics[:6] | map(attribute="name") | list %}
+                {% for topic in topics if topic.name in top or topic.name == active_tag %}
                 <a href="/blog/tag/{{ topic.name }}/"
                     class="filter-pill {% if active_tag == topic.name %}active{% endif %}">{{ topic.display }} <span class="filter-pill-count">{{ topic.count }}</span></a>
                 {% endfor %}
+                {% set more = topics[6:] | rejectattr("name", "equalto", active_tag | default("")) | sort(attribute="display", case_sensitive=false) %}
+                {% if more %}
+                <details class="more-tags">
+                    <summary class="filter-pill">More tags <span class="filter-pill-count">{{ more | length }}</span></summary>
+                    <div class="more-tags-list">
+                        {% for topic in more %}
+                        <a href="/blog/tag/{{ topic.name }}/" class="filter-pill">{{ topic.display }} <span class="filter-pill-count">{{ topic.count }}</span></a>
+                        {% endfor %}
+                    </div>
+                </details>
+                {% endif %}
             </div>
             {% endif %}
 

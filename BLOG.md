@@ -72,7 +72,7 @@ Each post has a 16:9 SVG hero at `static/images/thumbnails/<slug>.svg` (800x450)
 Every page gets a canonical link, Open Graph and Twitter tags; posts also get `og:type=article`, article times and BlogPosting JSON-LD. The build also writes `sitemap.xml` (published posts and docs only; `<lastmod>` is `updated`, else `date`; pages with no date get none), `robots.txt`, `feed.xml` (RSS 2.0) and `_redirects`.
 
 - **One URL form: trailing slash.** Link to `/blog/<slug>/`, never `/blog/<slug>`. The bare form still works because `dist/_redirects` 301s it, but it costs a hop and a link-check failure. Use `/blog/?q=<tag>` for tag links.
-- **Social image:** social networks ignore SVG, so each SVG thumbnail needs a PNG twin at `static/images/og/<slug>.png` (1200x675). After adding or changing a thumbnail run `scripts/make_og_images.py` (instructions in the file) and commit the PNGs. The build prints a WARNING and falls back to the square site card if one is missing.
+- **Social image:** social networks ignore SVG, so each SVG thumbnail needs a PNG twin at `static/images/og/<slug>.png` (1200x675). After adding or changing a thumbnail run `scripts/make_og_images.py` (instructions in the file) and commit the PNGs. The build prints a WARNING and falls back to the site brand card if one is missing.
 - Drafts (`draft: true`) are excluded from everything.
 
 ## Docs front matter

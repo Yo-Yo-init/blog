@@ -244,7 +244,7 @@ def load_posts() -> list[Post]:
     if problems:
         raise TaxonomyError("Tag problems:\n  - " + "\n  - ".join(problems))
 
-    posts.sort(key=lambda p: p.date, reverse=True)
+    posts.sort(key=lambda p: (p.date, p.series_part or 0), reverse=True)
     _link_posts(posts)
     return posts
 

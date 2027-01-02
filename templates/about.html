@@ -1,14 +1,36 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="about-page">
-    <div class="about-hero">
-        <img src="/static/images/avatar.png" alt="Chili Lab avatar: a chili pepper wearing glasses" class="about-avatar" />
-        <div class="about-intro">
-            <h1>Hey, I'm Pepper</h1>
-            <p class="about-tagline">Network security technician by day, homelab tinkerer by night.</p>
-        </div>
+<section class="hero hero-about">
+    <div class="hero-copy">
+        <p class="hero-kicker">About</p>
+        <h1 class="hero-title">Hey, I'm Pepper</h1>
+        <p class="hero-text">Network security technician by day, homelab tinkerer by night.</p>
+        <p class="hero-actions">
+            <a class="btn btn-primary" href="#start-here">Start here</a>
+            <a class="btn" href="https://github.com/Yo-Yo-init" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/dominic-pepper/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
     </div>
+    <img class="hero-mascot" src="/static/images/mascot.webp" width="432" height="720" alt="Chili Lab mascot: a red chili pepper wearing black glasses and a grey hoodie" />
+</section>
+
+<div class="about-grid">
+    <aside class="about-facts" aria-label="At a glance">
+        <h2 class="sidebar-title">At a glance</h2>
+        <dl>
+            <dt>Day job</dt>
+            <dd>Network security technician</dd>
+            <dt>Certifications</dt>
+            <dd>CompTIA Security+</dd>
+            <dd>Fortinet NSE 3</dd>
+            <dd>Microsoft AB-900</dd>
+            <dt>Studying for</dt>
+            <dd>Cisco CCNA</dd>
+            <dt>In the lab</dt>
+            <dd>Proxmox, Docker, Traefik, AdGuard Home, NetBird and a team of AI agents</dd>
+        </dl>
+    </aside>
 
     <div class="about-body prose">
         <p>
@@ -22,24 +44,16 @@
             By day I work as a network security technician. At night I run a homelab on Proxmox and Docker,
             mostly DNS, VPNs and reverse proxies, plus a small team of AI agents that helps me look after it.
             I learn by building things and breaking them, then writing down how I got them working again.
-            Right now I am studying for the Cisco CCNA.
         </p>
-        <h3>Certifications</h3>
-        <ul>
-            <li>CompTIA Security+</li>
-            <li>Fortinet NSE 3</li>
-            <li>Microsoft AB-900</li>
-            <li>In progress: Cisco CCNA</li>
-        </ul>
-
-        <h2>Start here</h2>
+        <h2 id="start-here">Start here</h2>
         <p>If you only read a few posts, these give the best picture of the lab:</p>
-        <ul>
-            <li><a href="/blog/homelab-blueprint/">My Homelab Blueprint</a>: what runs where, and how names and logins work</li>
-            <li><a href="/blog/fixing-network-issues-proxmox-migration/">Fixing Network Issues After a Proxmox Physical Migration</a>: a real fix for a broken bridge</li>
-            <li><a href="/blog/configuring-split-dns-on-netbird/">Configuring Split DNS on NetBird</a>: local names that work over a VPN</li>
-            <li><a href="/blog/protecting-npm-hosts-with-authelia/">Protecting NPM Hosts with Authelia Snippets</a>: one login gate in front of everything</li>
-            <li><a href="/blog/self-hosted-ai-agent-team-with-hermes/">Running a Self-Hosted AI Agent Team for My Homelab with Hermes</a>: the agents that help me run it</li>
+        <ul class="start-list">
+            <li><a href="/blog/homelab-blueprint/">My homelab blueprint</a><span>What runs where, and how names and logins work</span></li>
+            <li><a href="/blog/homelab-monitoring-prometheus-grafana/">Homelab monitoring, in five parts</a><span>From green dots to graphs, alerts and a Raspberry Pi watcher</span></li>
+            <li><a href="/blog/nginx-proxy-manager-and-pihole-to-traefik-and-adguard/">Four seconds of downtime</a><span>Swapping the reverse proxy and DNS without breaking everything</span></li>
+            <li><a href="/blog/self-hosted-ai-agent-team-with-hermes/">My self-hosted AI agent team</a><span>The agents that help me run it</span></li>
+            <li><a href="/blog/fixing-network-issues-proxmox-migration/">A Proxmox move that broke the network</a><span>A real fix for a broken bridge</span></li>
+            <li><a href="/blog/configuring-split-dns-on-netbird/">Split DNS on NetBird</a><span>Local names that work over a VPN</span></li>
         </ul>
 
         <h2>What You'll Find Here</h2>
@@ -66,7 +80,7 @@
 
         <h2>Contact and feeds</h2>
         <p>
-            Contact: <mark class="todo">TODO: add a contact method, for example an email alias or a contact page</mark>.
+            The easiest way to reach me is a message on <a href="https://www.linkedin.com/in/dominic-pepper/" target="_blank" rel="noopener">LinkedIn</a>.
         </p>
         <p>
             New posts arrive in the <a href="/feed.xml">RSS feed</a>.
