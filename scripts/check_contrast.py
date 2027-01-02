@@ -23,6 +23,10 @@ PAIRS = [
     ("accent links on page",         "--accent",     "--bg",           4.5),
     ("accent links on secondary",    "--accent",     "--bg-secondary", 4.5),
     ("accent hover on page",         "--accent-hover", "--bg",         4.5),
+    ("hero text on dotted panel",    "--text",       "--panel",        4.5),
+    ("hero muted text on dotted panel", "--text-muted", "--panel",      4.5),
+    ("hero label on dotted panel",   "--accent",     "--panel",        4.5),
+    ("button text on accent",        "--bg",         "--accent",       4.5),
     ("focus ring (accent outline) vs page, non-text 3:1", "--accent", "--bg", 3.0),
 ]
 

@@ -6,20 +6,22 @@
 
 ## 1. Design Language
 
-### Palette — near-monochrome, one restrained accent
+### Palette: warm paper, one chili red
 
-| Token             | Light Mode   | Dark Mode   | Used for                          |
-| ----------------- | ------------ | ----------- | --------------------------------- |
-| `--bg`            | `#ffffff`    | `#1e1e1e`   | Page background                   |
-| `--bg-secondary`  | `#f7f7f5`    | `#202020`   | Panels, tags, hover fills         |
-| `--text`          | `#37352f`    | `#d4d4d4`   | Body ink (Notion-style)           |
-| `--text-muted`    | `#787774`    | `#9b9b9b`   | Dates, labels, secondary text     |
-| `--border`        | `#e9e9e7`    | `#2f2f2f`   | Hairline borders and dividers     |
-| `--border-strong` | `#d3d1cb`    | `#454545`   | Hover borders, blockquote rule    |
-| `--accent`        | `#2383e2`    | `#529cca`   | Links, active filter, progress bar |
-| `--accent-hover`  | `#1a6fc4`    | `#6db3dd`   | Accent hover state                |
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `--bg` | `#fffdf9` | `#1c1917` | Page background |
+| `--bg-secondary` | `#faf5ec` | `#26221f` | Panels, tags |
+| `--panel`, `--dots` | `#faf6ef`, `#e2d6c4` | `#26211d`, `#3b332c` | Hero panel and its dot grid (same plate as the post drawings) |
+| `--text` | `#3b322b` | `#e0d9d0` | Ink |
+| `--text-muted` | `#6f6459` | `#a89e93` | Dates, labels, summaries |
+| `--accent` | `#bf3320` | `#ff8f70` | Labels, primary button, active nav, hovers |
 
-> Neutral light/dark pair modeled on Notion's light theme and Obsidian's dark theme. A single muted blue is the only accent color; it appears only on links, the active filter pill, the active docs-sidebar item, and the reading-progress bar. The former terracotta/sage multi-accent system and per-category colors are gone. Code blocks use neutral, GitHub-like syntax colors in both themes.
+### Mascot
+
+- `static/images/mascot.webp`: full figure with a cream sticker outline, so the dark hoodie stays visible in dark mode. Never invert or recolour it.
+- `static/images/logo.png`: face only, for the header and the browser tab. `avatar.png`: head and shoulders, for profiles.
+- On phones the mascot stays small, beside the headline.
 
 ### Typography
 

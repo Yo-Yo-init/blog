@@ -37,10 +37,4 @@ for stem in sorted(wanted):
     (OUT / f"{stem}.png").write_bytes(png)
     print("wrote", f"static/images/og/{stem}.png", len(png) // 1024, "KB")
 
-# Square site card for pages without a hero (home, blog list, about, docs).
-try:
-    from PIL import Image
-    Image.open(ROOT / "static" / "images" / "avatar.png").convert("RGB").save(OUT / "site.png", optimize=True)
-    print("wrote static/images/og/site.png")
-except ImportError:
-    print("pillow not installed; skipped site.png", file=sys.stderr)
+# static/images/og/site.png (the brand card for pages without a hero) is a hand-made 1200x630 image.

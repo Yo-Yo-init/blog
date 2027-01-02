@@ -44,8 +44,11 @@
     <meta property="og:type" content="website" />
 {% endif %}
 
+    <link rel="icon" type="image/png" sizes="96x96" href="/static/images/logo.png" />
+    <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png" />
+
     <!-- Styles (system font stack — no external font requests) -->
-    <link rel="stylesheet" href="/static/css/style.css?v=12" />
+    <link rel="stylesheet" href="/static/css/style.css?v=13" />
 
     <!-- Inline script to prevent flash of wrong theme -->
     <script>
@@ -63,7 +66,7 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="/" class="site-logo">
-                <img src="/static/images/avatar.png" alt="{{ site_name }}" class="header-avatar" />
+                <img src="/static/images/logo.png" width="96" height="96" alt="{{ site_name }}" class="header-avatar" />
                 <span class="site-logo-text" aria-hidden="true">{{ site_name }}</span>
             </a>
 

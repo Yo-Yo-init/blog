@@ -1,26 +1,34 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Hero: full container width, above the two-column area, so the
-     Categories sidebar top-aligns with the "Latest Posts" heading. -->
-<section class="bio">
-    <div class="bio-avatar">
-        <img src="/static/images/avatar.png" alt="Pepper — a chili pepper with glasses" />
-    </div>
-    <div class="bio-info">
-        <h1 class="bio-name">{{ site_name }}</h1>
-        <p class="bio-text">
+<section class="hero">
+    <div class="hero-copy">
+        <p class="hero-kicker">{{ site_name }}</p>
+        <h1 class="hero-title">Build it, break it, write it down.</h1>
+        <p class="hero-text">
             Homelab builds, networking fixes and self-hosted AI agents, written up by Pepper:
-            Network security technician by day, homelab tinkerer by night.
-            Documenting the builds, the breaks, and everything in between. 🌶️
+            network security technician by day, homelab tinkerer by night.
+        </p>
+        <p class="hero-actions">
+            <a class="btn btn-primary" href="/blog/homelab-blueprint/">Tour the lab</a>
+            <a class="btn" href="/about/">Who is Pepper?</a>
         </p>
     </div>
+    <img class="hero-mascot" src="/static/images/mascot.webp" width="432" height="720" alt="Chili Lab mascot: a red chili pepper wearing black glasses and a grey hoodie" />
 </section>
 
 <div class="main-col">
     <!-- Latest posts -->
     <section class="latest-posts">
         <h2 class="section-heading">Latest Posts</h2>
+
+        {% set lead = posts | selectattr("series") | first if posts else none %}
+        {% if lead %}
+        <a class="series-strip" href="/blog/{{ lead.series_posts[0].slug }}/">
+            <span><strong>{{ lead.series }}</strong>, a series in {{ lead.series_posts | length }} parts</span>
+            <span class="series-strip-go">Start with part 1 &rarr;</span>
+        </a>
+        {% endif %}
 
         {% if posts %}
         {% for post in posts %}
