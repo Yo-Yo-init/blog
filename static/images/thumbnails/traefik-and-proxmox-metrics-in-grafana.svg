@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A toll gate with a counter beside a server tower with a gauge">
+  <defs>
+    <pattern id="dotgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.6" fill="#C9B8A2" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#FAF6EF"/>
+  <rect width="800" height="450" fill="url(#dotgrid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 40 396 H 760" stroke="#3B322B" stroke-width="10" fill="none"/>
+    <rect x="124" y="208" width="148" height="188" rx="8" stroke="#3B322B" stroke-width="8" fill="#DFE6D5"/>
+    <rect x="150" y="234" width="96" height="56" rx="6" stroke="#3B322B" stroke-width="6" fill="#FAF6EF"/>
+    <path d="M 160 206 V 150 M 236 206 V 150" stroke="#3B322B" stroke-width="10" fill="none"/>
+    <rect x="48" y="62" width="300" height="84" rx="12" stroke="#3B322B" stroke-width="9" fill="#FAF6EF"/>
+    <rect x="68" y="76" width="56" height="56" rx="6" stroke="#3B322B" stroke-width="5" fill="#F3DACB"/>
+    <g transform="translate(84 84)"><path d="M 0 0 H 24 V 40 H 0 Z" stroke="#B5502E" stroke-width="7"/></g>
+    <rect x="136" y="76" width="56" height="56" rx="6" stroke="#3B322B" stroke-width="5" fill="#F3DACB"/>
+    <g transform="translate(152 84)"><path d="M 12 0 V 40" stroke="#B5502E" stroke-width="7"/></g>
+    <rect x="204" y="76" width="56" height="56" rx="6" stroke="#3B322B" stroke-width="5" fill="#F3DACB"/>
+    <g transform="translate(220 84)"><path d="M 0 0 H 24 V 20 H 0 V 40 H 24" stroke="#B5502E" stroke-width="7"/></g>
+    <rect x="272" y="76" width="56" height="56" rx="6" stroke="#3B322B" stroke-width="5" fill="#F3DACB"/>
+    <g transform="translate(288 84)"><path d="M 0 0 L 0 20 H 24 M 24 0 V 40" stroke="#B5502E" stroke-width="7"/></g>
+    <path d="M 272 334 H 496" stroke="#3B322B" stroke-width="30" fill="none"/>
+    <path d="M 272 334 H 496" stroke="#FAF6EF" stroke-width="16" fill="none"/>
+    <path d="M 306 334 H 458" stroke="#B5502E" stroke-width="16" stroke-dasharray="30 30" stroke-linecap="butt"/>
+    <circle cx="268" cy="334" r="17" stroke="#3B322B" stroke-width="8" fill="#CDBFAE"/>
+    <path d="M 490 352 V 392" stroke="#3B322B" stroke-width="8" fill="none"/>
+    <rect x="536" y="48" width="184" height="348" rx="8" stroke="#3B322B" stroke-width="10" fill="#FAF6EF"/>
+    <circle cx="628" cy="132" r="58" stroke="#3B322B" stroke-width="8" fill="#DFE6D5"/>
+    <path d="M 590 152 A 42 42 0 0 1 636 91" stroke="#6E7F5C" stroke-width="9" fill="none"/>
+    <path d="M 648 95 A 42 42 0 0 1 666 152" stroke="#B5502E" stroke-width="9" fill="none"/>
+    <path d="M 628 136 L 652 108" stroke="#3B322B" stroke-width="8" fill="none"/>
+    <circle cx="628" cy="136" r="6" stroke="#3B322B" stroke-width="4" fill="#3B322B"/>
+    <rect x="560" y="220" width="136" height="38" rx="6" stroke="#3B322B" stroke-width="6" fill="#FAF6EF"/>
+    <path d="M 580 239 H 630" stroke="#3B322B" stroke-width="6" fill="none"/>
+    <circle cx="674" cy="239" r="5" stroke="#6E7F5C" stroke-width="4" fill="#6E7F5C"/>
+    <rect x="560" y="274" width="136" height="38" rx="6" stroke="#3B322B" stroke-width="6" fill="#FAF6EF"/>
+    <path d="M 580 293 H 630" stroke="#3B322B" stroke-width="6" fill="none"/>
+    <circle cx="674" cy="293" r="5" stroke="#6E7F5C" stroke-width="4" fill="#6E7F5C"/>
+    <rect x="560" y="328" width="136" height="38" rx="6" stroke="#3B322B" stroke-width="6" fill="#F3DACB"/>
+    <path d="M 580 347 H 630" stroke="#3B322B" stroke-width="6" fill="none"/>
+    <circle cx="674" cy="347" r="5" stroke="#6E7F5C" stroke-width="4" fill="#6E7F5C"/>
+
+  </g>
+</svg>

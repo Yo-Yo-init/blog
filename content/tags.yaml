@@ -24,24 +24,29 @@ tags:
   deepinfra: DeepInfra
   dns: DNS
   docker: Docker
+  grafana: Grafana
   hermes-agent: Hermes Agent
   homelab: Homelab
   jellyfin: Jellyfin
   linux: Linux
   llm: LLM
   llm-wiki: LLM wiki
+  monitoring: Monitoring
   nas: NAS
   netbird: NetBird
   networking: Networking
   nginx: NGINX
   obsidian: Obsidian
   pihole: Pi-hole
+  prometheus: Prometheus
   proxmox: Proxmox
+  raspberry-pi: Raspberry Pi
   security: Security
   self-hosted: Self-hosted
   storage: Storage
   traefik: Traefik
   troubleshooting: Troubleshooting
+  uptime-kuma: Uptime Kuma
   vpn: VPN
   zfs: ZFS
 
@@ -51,8 +56,8 @@ categories:
     name: Homelab
     icon: server
     priority: 1          # catch-all: loses ties
-    desc: Builds, storage, and Proxmox hosts
-    tags: [homelab, proxmox, zfs, storage, linux, docker, jellyfin, nas, self-hosted]
+    desc: Builds, storage, monitoring, and Proxmox hosts
+    tags: [homelab, proxmox, zfs, storage, linux, docker, jellyfin, nas, self-hosted, monitoring, prometheus, grafana, uptime-kuma, raspberry-pi]
 
   - slug: ai
     name: AI & agents
