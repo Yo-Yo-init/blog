@@ -810,6 +810,21 @@ h6 {
     opacity: 0.75;
 }
 
+/* "More tags": a plain <details>, so it works without JavaScript. Opens onto its own row. */
+.more-tags[open] { flex-basis: 100%; }
+.more-tags summary { cursor: pointer; list-style: none; }
+.more-tags summary::-webkit-details-marker { display: none; }
+.more-tags summary::after { content: "+"; font-weight: 700; color: var(--accent); }
+.more-tags[open] summary::after { content: "\2212"; }
+.more-tags-list { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+
+/* Where supported, the button keeps its place when opened and only the list takes a new row. */
+@supports selector(::details-content) {
+    .more-tags[open],
+    .more-tags[open]::details-content { display: contents; }
+    .more-tags[open] .more-tags-list { flex-basis: 100%; margin-top: 0; }
+}
+
 .post-card {
     display: block;
     position: relative;
